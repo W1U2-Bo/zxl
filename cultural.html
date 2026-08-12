@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文创展示 - 开封木版年画</title>
+    <meta name="description" content="开封木版年画文创展示，探索传统年画元素与现代设计的融合创新。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 页面专属样式（banner/动画/响应式公共样式已迁移至 style.css） ============ */
+
+        /* ============ 章节标题 ============ */
+        .section-title {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            color: var(--ink-black);
+            font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .section-title h2::before,
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold));
+        }
+
+        .section-title h2::before {
+            left: -10px;
+            background: linear-gradient(90deg, var(--primary-gold), transparent);
+        }
+
+        .section-title h2::after {
+            right: -10px;
+        }
+
+        .section-title .subtitle {
+            font-size: 14px;
+            color: var(--soft-gray);
+            margin-top: 8px;
+            letter-spacing: 2px;
+        }
+
+        .section-title .decor-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-gold));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ============ 文创理念 ============ */
+        .cultural-section {
+            padding: 20px 0;
+        }
+
+        .cultural-intro {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cultural-intro p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        .cultural-intro strong {
+            color: var(--primary-red);
+        }
+
+        /* ============ 文创分类与卡片 ============ */
+        .cultural-category h3 {
+            font-size: 26px;
+            color: var(--primary-red);
+            text-align: center;
+            margin-bottom: 14px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cultural-category h3 i {
+            margin-right: 10px;
+        }
+
+        .cultural-category h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-gold), var(--primary-gold-light));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .cultural-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .cultural-card {
+            position: relative;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .cultural-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* 卡片图片区域：保留作为产品图预留位（未来上线产品实物图后替换） */
+        .cultural-card .card-img {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #faf6ec 0%, #f5ebd6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 52px;
+            color: var(--primary-red);
+            overflow: hidden;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+        .cultural-card .card-img i {
+            transition: transform 0.5s ease;
+        }
+
+        .cultural-card:hover .card-img i {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .cultural-card .card-body {
+            padding: 16px;
+            text-align: center;
+        }
+
+        .cultural-card h4 {
+            font-size: 18px;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .cultural-card h4::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 2px;
+            background: var(--primary-gold);
+            border-radius: 1px;
+        }
+
+        .cultural-card p {
+            color: var(--soft-gray);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 12px;
+        }
+
+        /* 图片待设计标签（图片位预留） */
+        .cultural-card .img-pending {
+            position: absolute;
+            left: 50%;
+            bottom: 12px;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: var(--soft-gray);
+            background: rgba(255, 255, 255, 0.78);
+            padding: 3px 12px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* 十二生肖红包套装卡片：通栏展示 */
+        .cultural-card .card-img.zodiac-card {
+            aspect-ratio: auto;
+            padding: 18px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .zodiac-set {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            width: 100%;
+        }
+
+        .zodiac-set .zodiac-item {
+            aspect-ratio: 3 / 4;
+            border-radius: 8px;
+            background:
+                repeating-linear-gradient(45deg, rgba(196,30,58,0.06) 0 8px, transparent 8px 16px),
+                var(--paper-bg);
+            border: 1px dashed rgba(196, 30, 58, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-red);
+            font-size: 20px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .zodiac-set .zodiac-item:hover {
+            transform: translateY(-3px) scale(1.05);
+            background:
+                repeating-linear-gradient(45deg, rgba(196,30,58,0.1) 0 8px, transparent 8px 16px),
+                #fff;
+        }
+
+        @media (max-width: 600px) {
+            .zodiac-set { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* ============ 2卡片网格：居中展示（冰箱贴 / 帆布袋 / 钥匙扣） ============ */
+        .cultural-grid.cultural-grid-2 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .cultural-grid.cultural-grid-2 .cultural-card {
+            flex: 0 0 400px;
+            max-width: 100%;
+        }
+
+        /* ============ 响应式（页专属） ============ */
+        @media (max-width: 900px) {
+            .cultural-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cultural-grid.cultural-grid-2 .cultural-card {
+                flex: 0 0 360px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cultural-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cultural-grid.cultural-grid-2 .cultural-card {
+                flex: 1 1 100%;
+                max-width: 400px;
+            }
+
+            .cultural-category h3 {
+                font-size: 22px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+        }
+
+        /* ============ 卡片图片：实物图展示（宽度400px，高度自适应） ============ */
+        .cultural-card .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cultural-card .card-img.has-image {
+            aspect-ratio: auto;
+            background: linear-gradient(180deg, #ffffff 0%, #faf6ec 100%);
+        }
+
+        .cultural-card .card-img.has-image > i,
+        .cultural-card .card-img.has-image > .img-pending {
+            display: none;
+        }
+
+        .cultural-card .card-img.has-image img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* ============ 介绍内容浮层：覆盖在图片底部 ============ */
+        .cultural-card:has(.card-img.has-image) .card-body {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 18px 20px 16px;
+            text-align: left;
+            background: linear-gradient(180deg,
+                rgba(0, 0, 0, 0) 0%,
+                rgba(0, 0, 0, 0.35) 40%,
+                rgba(0, 0, 0, 0.78) 100%);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            transform: translateY(calc(100% - 52px));
+            transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .cultural-card:has(.card-img.has-image):hover .card-body {
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .cultural-card:has(.card-img.has-image) .card-body h4 {
+            color: #fff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+            margin-bottom: 6px;
+            padding-bottom: 6px;
+        }
+
+        .cultural-card:has(.card-img.has-image) .card-body h4::after {
+            background: var(--primary-gold);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+        }
+
+        .cultural-card:has(.card-img.has-image) .card-body p {
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+            margin-top: 8px;
+            opacity: 0;
+            transition: opacity 0.35s ease 0.1s;
+        }
+
+        .cultural-card:has(.card-img.has-image):hover .card-body p {
+            opacity: 1;
+        }
+
+        .cultural-card:has(.card-img.has-image) .card-body p sup {
+            color: var(--primary-gold-light);
+        }
+
+        /* ============ 十二生肖套装：独立展示容器 ============ */
+        .zodiac-showcase {
+            position: relative;
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 32px 28px 24px;
+            background:
+                radial-gradient(ellipse at top, rgba(196,30,58,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse at bottom, rgba(212,175,55,0.05) 0%, transparent 60%),
+                linear-gradient(135deg, #fdf8ee 0%, #faf1dc 50%, #fdf8ee 100%);
+            border: 1px solid rgba(196, 30, 58, 0.12);
+            border-radius: 20px;
+            box-shadow:
+                0 8px 30px rgba(196, 30, 58, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .zodiac-showcase-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .zodiac-deco-line {
+            flex: 1;
+            max-width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold));
+        }
+
+        .zodiac-deco-line:last-child {
+            background: linear-gradient(90deg, var(--primary-gold), transparent);
+        }
+
+        .zodiac-showcase-title {
+            font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+            font-size: 22px;
+            color: var(--primary-red);
+            letter-spacing: 6px;
+            text-shadow: 0 1px 2px rgba(196, 30, 58, 0.15);
+        }
+
+        .zodiac-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 150px);
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .zodiac-grid .zodiac-cell {
+            position: relative;
+            width: 150px;
+            height: 210px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                        box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+                        border-color 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .zodiac-grid .zodiac-cell:hover {
+            transform: translateY(-8px) rotate(-1deg);
+            border-color: var(--primary-gold);
+            box-shadow: 0 16px 35px rgba(196,30,58,0.22);
+            z-index: 5;
+        }
+
+        .zodiac-grid .zodiac-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .zodiac-grid .zodiac-cell:hover img {
+            transform: scale(1.08);
+        }
+
+        .zodiac-grid .zodiac-cell .zodiac-label {
+            position: absolute;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%);
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, rgba(196,30,58,0.92), rgba(160,20,50,0.92));
+            padding: 3px 14px;
+            border-radius: 12px;
+            white-space: nowrap;
+            letter-spacing: 3px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.25);
+            backdrop-filter: blur(4px);
+        }
+
+        .zodiac-showcase-footer {
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(196, 30, 58, 0.2);
+            text-align: center;
+        }
+
+        .zodiac-desc h4 {
+            font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+            font-size: 24px;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .zodiac-desc p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #666;
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .zodiac-tooltip {
+            display: inline-block;
+            margin-top: 14px;
+            position: static;
+            transform: none;
+            opacity: 1;
+            background: rgba(196, 30, 58, 0.75);
+            font-size: 12px;
+            padding: 3px 14px;
+            border-radius: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 1080px) {
+            .zodiac-grid {
+                grid-template-columns: repeat(4, 150px);
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .zodiac-showcase {
+                padding: 20px 16px 16px;
+                border-radius: 14px;
+            }
+            .zodiac-showcase-header {
+                gap: 8px;
+                margin-bottom: 18px;
+            }
+            .zodiac-showcase-title {
+                font-size: 18px;
+                letter-spacing: 4px;
+            }
+            .zodiac-deco-line {
+                max-width: 50px;
+            }
+            .zodiac-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .zodiac-grid .zodiac-cell {
+                width: auto;
+                height: 0;
+                aspect-ratio: 5 / 7;
+            }
+            .zodiac-grid .zodiac-cell .zodiac-label {
+                font-size: 10px;
+                padding: 1px 8px;
+                letter-spacing: 1px;
+                bottom: 5px;
+            }
+            .zodiac-desc h4 {
+                font-size: 20px;
+            }
+            .zodiac-desc p {
+                font-size: 13px;
+                line-height: 1.7;
+            }
+        }
+
+        /* ============ 图片来源 tooltip ============ */
+        .cultural-card .card-img .image-tooltip {
+            position: absolute;
+            left: 50%;
+            bottom: 10px;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .cultural-card:hover .card-img .image-tooltip {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html">简介</a></li>
+                <li><a href="works.html">年画展示</a></li>
+                <li><a href="artists.html">传承人</a></li>
+                <li><a href="derivatives.html">衍生产品</a></li>
+                <li><a href="study-tour.html">实践经历</a></li>
+                <li><a href="cultural.html" class="active">文创展示</a></li>
+                <li><a href="booking.html">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+        <div class="static-banner" style="background-image: url('images/文创展示展示图.jpg');">
+            <div class="banner-content">
+                <h1 class="font-calligraphy">文创展示</h1>
+                <p>让年画艺术融入现代生活</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-page">
+        <!-- 文创理念 -->
+        <section class="cultural-section fade-in-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="font-calligraphy">文创理念</h2>
+                    <p class="subtitle">传统元素 · 现代设计 · 生活美学</p>
+                    <div class="decor-line"></div>
+                </div>
+                <div class="cultural-intro">
+                    <p>实践团队以朱仙镇木版年画的核心元素为灵感源泉，从年画中提取标志性的<strong>红金配色</strong>、<strong>门神形象</strong>、<strong>吉祥纹样</strong>与<strong>戏曲故事</strong><sup class="ref-cite">[1]</sup><sup class="ref-cite">[2]</sup>，结合现代设计语言，遵循"基因提取—语义转译—场景植入"的符号转译路径，将传统视觉基因重构为符合当代审美的设计语言，打造一系列兼具文化内涵与实用价值的文创产品。</p>
+                    <p>我们坚信，作为国家级非物质文化遗产的朱仙镇木版年画不应被束之高阁，而应走进千家万户<sup class="ref-cite">[1]</sup><sup class="ref-cite">[4]</sup>。通过文创产品这一载体，让更多人在日常生活中感受到木版年画的独特魅力，实现中华优秀传统文化的创造性转化与创新性发展，推动非遗的活态传承与创新发展。这种"设计活化"的实践路径，以设计赋能传统符号，为非遗在当代语境中的存续与再生提供了可借鉴的范式。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 冰箱贴（2款） -->
+        <section class="cultural-section cultural-category fade-in-section">
+            <div class="container">
+                <h3><i class="fas fa-magnet"></i> 冰箱贴 · 2款</h3>
+                <div class="cultural-grid cultural-grid-2">
+                    <div class="cultural-card fade-in-section slide-left">
+                        <div class="card-img has-image">
+                            <img src="images/冰箱贴1.jpg" alt="敬德门神冰箱贴" loading="lazy" decoding="async">
+
+                        </div>
+                        <div class="card-body">
+                            <h4>敬德门神冰箱贴</h4>
+                            <p>取朱仙镇年画经典门神尉迟敬德形象。尉迟恭字敬德，唐初开国名将，相传与秦琼为唐太宗把守宫门、驱鬼安寝，遂被民间奉为门神。朱仙镇年画中敬德着铠甲、勾脸谱、执双鞭，威严肃穆，有马上鞭、步下鞭、披袍等多种样式<sup class="ref-cite">[6]</sup><sup class="ref-cite">[7]</sup>。磁吸工艺，贴于冰箱寓意镇宅护家、守门纳福，使门神守护之意融入现代家居烟火。</p>
+                        </div>
+                    </div>
+                    <div class="cultural-card fade-in-section slide-right">
+                        <div class="card-img has-image">
+                            <img src="images/冰箱贴2.jpg" alt="秦琼门神冰箱贴" loading="lazy" decoding="async">
+
+                        </div>
+                        <div class="card-body">
+                            <h4>秦琼门神冰箱贴</h4>
+                            <p>取朱仙镇年画经典门神秦琼形象。秦琼字叔宝，唐初名将，凌烟阁二十四功臣之一，与尉迟敬德并列为中原最具代表性的武将门神。朱仙镇年画中秦琼、尉迟恭两位武将门神图样最多，因二人武器为鞭、锏，俗称"鞭锏门神"，不下20种样式<sup class="ref-cite">[6]</sup><sup class="ref-cite">[7]</sup>。磁吸工艺，贴于冰箱寓意镇宅辟邪、守护平安，让年画从墙面走入日常空间。</p>
+                        </div>
+                    </div>
+                    <!-- 预留内容更新接口：冰箱贴后续款型更新位置 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 帆布袋（2款） -->
+        <section class="cultural-section cultural-category fade-in-section">
+            <div class="container">
+                <h3><i class="fas fa-bag-shopping"></i> 帆布袋 · 2款</h3>
+                <div class="cultural-grid cultural-grid-2">
+                    <div class="cultural-card fade-in-section slide-left">
+                        <div class="card-img has-image">
+                            <img src="images/帆布袋1.jpg" alt="尉迟敬德门神帆布袋" loading="lazy" decoding="async">
+
+                        </div>
+                        <div class="card-body">
+                            <h4>尉迟敬德门神帆布袋</h4>
+                            <p>正面印朱仙镇年画尉迟敬德门神图样。敬德名恭，字敬德，唐初名将，与秦琼同被民间奉为门神，源于《西游记》唐太宗受泾河老龙鬼魂惊扰、二人守宫门镇祟之传说，因武器为鞭、锏，俗称"鞭锏门神"<sup class="ref-cite">[7]</sup>。帆布材质，容量实用与文化意趣兼具，出行通勤皆是风景，让非遗符号随行者流动而传播。</p>
+                        </div>
+                    </div>
+                    <div class="cultural-card fade-in-section slide-right">
+                        <div class="card-img has-image">
+                            <img src="images/帆布袋2.jpg" alt="刘海戏金蟾帆布袋" loading="lazy" decoding="async">
+
+                        </div>
+                        <div class="card-body">
+                            <h4>刘海戏金蟾帆布袋</h4>
+                            <p>取朱仙镇年画吉祥题材《刘海戏金蟾》。刘海原名刘海蟾，五代时人，曾为燕王刘守光宰相，后习道成仙，被全真教奉为北五祖，民间演化为吉祥神祗。朱仙镇年画中刘海头梳双髻，着红绿彩衣，手执钱串翩翩起舞逗引三足金蟾，金钱与金蟾皆含招财之吉意，民间有"刘海戏金蟾，步步钓金钱"之说<sup class="ref-cite">[8]</sup>。帆布材质，寓意财源广进、幸福美满，简约民族风日常百搭。</p>
+                        </div>
+                    </div>
+                    <!-- 预留内容更新接口：帆布袋后续款型更新位置 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 红包 · 十二生肖套装（一套12枚） -->
+        <section class="cultural-section cultural-category fade-in-section">
+            <div class="container">
+                <h3><i class="fas fa-envelope-open-text"></i> 红包 · 十二生肖套装（一套12枚）</h3>
+                <div class="zodiac-showcase">
+                    <div class="zodiac-showcase-header">
+                        <div class="zodiac-deco-line"></div>
+                        <span class="zodiac-showcase-title">年画生肖 · 匠心绘意</span>
+                        <div class="zodiac-deco-line"></div>
+                    </div>
+                    <div class="zodiac-grid">
+                        <div class="zodiac-cell"><img src="images/十二生肖鼠.jpg" alt="生肖鼠" loading="lazy" decoding="async"><span class="zodiac-label">鼠</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖牛.jpg" alt="生肖牛" loading="lazy" decoding="async"><span class="zodiac-label">牛</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖虎.jpg" alt="生肖虎" loading="lazy" decoding="async"><span class="zodiac-label">虎</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖兔.jpg" alt="生肖兔" loading="lazy" decoding="async"><span class="zodiac-label">兔</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖龙.jpg" alt="生肖龙" loading="lazy" decoding="async"><span class="zodiac-label">龙</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖蛇.jpg" alt="生肖蛇" loading="lazy" decoding="async"><span class="zodiac-label">蛇</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖马.jpg" alt="生肖马" loading="lazy" decoding="async"><span class="zodiac-label">马</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖羊.jpg" alt="生肖羊" loading="lazy" decoding="async"><span class="zodiac-label">羊</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖猴.jpg" alt="生肖猴" loading="lazy" decoding="async"><span class="zodiac-label">猴</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖鸡.jpg" alt="生肖鸡" loading="lazy" decoding="async"><span class="zodiac-label">鸡</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖狗.jpg" alt="生肖狗" loading="lazy" decoding="async"><span class="zodiac-label">狗</span></div>
+                        <div class="zodiac-cell"><img src="images/十二生肖猪.jpg" alt="生肖猪" loading="lazy" decoding="async"><span class="zodiac-label">猪</span></div>
+                    </div>
+                    <div class="zodiac-showcase-footer">
+                        <div class="zodiac-desc">
+                            <h4>十二生肖红包套装</h4>
+                            <p>一套12枚，分别印制十二生肖年画图样，红金套色，喜庆吉祥。可按生肖赠予亲友，亦可整套收藏，是新春馈赠、本命年送礼的上佳之选<sup class="ref-cite">[1]</sup>。红包作为春节礼俗的物质载体，使年画艺术深度介入当代节庆生活，延续民俗文化记忆。</p>
+                        </div>
+                        <span class="image-tooltip zodiac-tooltip">图片来源：实践团自行定制</span>
+                    </div>
+                </div>
+                <!-- 预留内容更新接口：红包套装后续更新位置 -->
+            </div>
+        </section>
+
+        <!-- 钥匙扣（2款） -->
+        <section class="cultural-section cultural-category fade-in-section">
+            <div class="container">
+                <h3><i class="fas fa-key"></i> 钥匙扣 · 2款</h3>
+                <div class="cultural-grid cultural-grid-2">
+                    <div class="cultural-card fade-in-section slide-left">
+                        <div class="card-img has-image">
+                            <img src="images/钥匙扣1.jpg" alt="五子夺魁钥匙扣" loading="lazy" decoding="async">
+
+                        </div>
+                        <div class="card-body">
+                            <h4>五子夺魁钥匙扣</h4>
+                            <p>取朱仙镇年画吉祥文门神题材《五子夺魁》。画面绘五童子争夺头盔，"盔"谐音"魁"，源自五代窦禹钧（窦燕山）教子有方、五子相继登科之典故，寓子孙贤能、个个高升、光宗耀祖之意，迎合百姓望子成龙之愿<sup class="ref-cite">[9]</sup>。金属烤漆工艺，精巧随身，寄托文运亨通、家族兴旺之愿，使年画吉祥文化渗入个人日常。</p>
+                        </div>
+                    </div>
+                    <div class="cultural-card fade-in-section slide-right">
+                        <div class="card-img has-image">
+                            <img src="images/钥匙扣2.jpg" alt="生肖鸡钥匙扣" loading="lazy" decoding="async">
+
+                        </div>
+                        <div class="card-body">
+                            <h4>生肖鸡钥匙扣</h4>
+                            <p>取朱仙镇年画十二生肖之鸡图样。鸡在十二生肖中位列第十，对应地支"酉"，"鸡"谐音"吉"，是民间文化中的吉祥鸟。朱仙镇年画《大吉大利》以雄鸡为画面主体，以谐音表大吉，雄鸡古时被视为驱鬼辟邪瑞鸟，具"文武勇仁信"五德<sup class="ref-cite">[10]</sup><sup class="ref-cite">[11]</sup>。年画纹样搭配生肖字符，个性化又具文化味，寓意大吉大利、吉祥如意。</p>
+                        </div>
+                    </div>
+                    <!-- 预留内容更新接口：钥匙扣后续款型更新位置 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 未来展望 -->
+        <section id="cultural-future" class="cultural-section fade-in-section fade-zoom">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="font-calligraphy">未来展望</h2>
+                    <p class="subtitle">持续创新 · 与时俱进</p>
+                    <div class="decor-line"></div>
+                </div>
+                <div class="cultural-intro">
+                    <p>我们将持续挖掘朱仙镇木版年画的文化内涵，结合当代审美趋势与科技手段，开发更多高品质的文创产品。未来，我们计划推出<strong>数字藏品</strong>、<strong>互动体验产品</strong>、<strong>国际化礼品系列</strong>等<sup class="ref-cite">[2]</sup><sup class="ref-cite">[5]</sup>，让开封木版年画走向更广阔的舞台。借助数字插画、虚拟交互与跨媒介叙事，推动非遗从静态展示走向活态参与，构建"以数字化赋能传统、以创意化拓展边界"的多维创新路径。</p>
+                    <p>文创之路，任重道远。我们期待与更多设计师、艺术家和文化爱好者携手，共同谱写传统与现代交融的新篇章，让朱仙镇木版年画在创造性转化与创新性发展中持续焕发时代生机。</p>
+                    <!-- 预留内容更新接口：未来可在此处添加具体的新产品规划、合作信息等 -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="references-section fade-in-section">
+        <div class="ref-title"><i class="fas fa-book-bookmark"></i> 参考文献与出处</div>
+        <p class="ref-subtitle">本页内容主要参考以下权威学术资源与官方资料，引用以正文上标 [n] 标注</p>
+        <ol class="ref-list">
+            <li>何洲涛. 非遗朱仙镇木版年画的传承与设计活化探索[J]. 设计, 2020(13): 136-138.</li>
+            <li>徐进波, 朱怡洁. 非物质文化遗产文化转译模型构建与数字化传播——以朱仙镇木版年画为例[J]. 河南社会科学, 2023, 31(12): 114-120.</li>
+            <li>齐蕾蕾, 朱丹君, 杨静雯. 朱仙镇木版年画与数字插画设计融合发展路径研究[J]. 美与时代(上), 2026(2): 132-135.</li>
+            <li>张奎. 朱仙镇木版年画创新发展路径探析[J]. 郑州轻工业学院学报(社会科学版), 2016, 17(6): 92-99.</li>
+            <li>简圣宇, 李萍. 从传统到数字:朱仙镇木版年画活态传承的多维创新路径[J]. 沿海企业与科技, 2026(2): 96-102.</li>
+            <li>开封朱仙镇木版年画有限公司. 朱仙镇木版年画系列——《马上鞭》[EB/OL]. 朱仙镇木版年画社官网.</li>
+            <li>冯骥才. 中国木版年画集成·朱仙镇卷[M]. 北京: 中华书局, 2006.（鞭锏门神：秦琼、尉迟恭门神源流与样式）</li>
+            <li>开封朱仙镇木版年画有限公司. 朱仙镇木版年画系列——《刘海戏金蟾》[EB/OL]. 朱仙镇木版年画社官网.</li>
+            <li>中国非物质文化遗产基因数据库. 五子门神（清代·朱仙镇）[EB/OL]. 中国国家数字图书馆.</li>
+            <li>纳吉祈福说丰年[N]. 人民日报, 2022-02-10(20).（朱仙镇年画《大吉大利》雄鸡题材）</li>
+            <li>张多. 丁酉话鸡：十二生肖中唯一的禽类[EB/OL]. 中国民俗学网, 2017-01-28.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="booking.html">线上预约</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=4"></script>
+    <script src="script.js"></script>
+    <script>
+    (function(){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    })();
+    </script>
+</body>
+</html>

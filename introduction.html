@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开封木版年画 · 简介 - 千年非遗传承</title>
+    <meta name="description" content="了解开封木版年画的历史渊源、工艺特点、制作流程和文化价值。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 轮播图专属样式（banner/carousel 基础样式已迁移至 style.css） ============ */
+
+        .carousel-content .breadcrumb {
+            display: none;
+        }
+
+        .carousel-content strong {
+            color: #FFD700;
+        }
+
+        /* ============ 正文加粗文字金色 ============ */
+        .detail-text strong {
+            color: #FFD700;
+        }
+
+        /* ============ 轮播图按钮样式优化 ============ */
+        .carousel-btn {
+            background: rgba(0, 0, 0, 0.35) !important;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            width: 48px !important;
+            height: 48px !important;
+            font-size: 28px !important;
+            border: 2px solid rgba(255, 255, 255, 0.3) !important;
+            transition: all 0.3s ease !important;
+            z-index: 4 !important;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 0, 0, 0.55) !important;
+            transform: translateY(-50%) scale(1.1) !important;
+        }
+
+        .carousel-dots {
+            z-index: 4 !important;
+        }
+
+        .carousel-dots span {
+            width: 12px !important;
+            height: 12px !important;
+            opacity: 0.6;
+            transition: all 0.3s ease !important;
+        }
+
+        .carousel-dots span.active {
+            opacity: 1;
+            width: 30px !important;
+            border-radius: 6px !important;
+        }
+
+        /* ============ 正文图片样式 ============ */
+        .detail-content {
+            align-items: center !important;
+        }
+
+        .detail-image,
+        .detail-content.reverse .detail-image {
+            width: 450px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .detail-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============ 响应式（页专属） ============ */
+        @media (max-width: 900px) {
+            .detail-content,
+            .detail-content.reverse {
+                grid-template-columns: 1fr !important;
+                justify-items: center;
+            }
+
+            .detail-image,
+            .detail-content.reverse .detail-image {
+                width: 100%;
+                max-width: 450px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html" class="active">简介</a></li>
+                <li><a href="works.html">年画展示</a></li>
+                <li><a href="artists.html">传承人</a></li>
+                <li><a href="derivatives.html">衍生产品</a></li>
+                <li><a href="study-tour.html">实践经历</a></li>
+                <li><a href="cultural.html">文创展示</a></li>
+                <li><a href="booking.html">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+    <div class="banner-carousel" id="bannerCarousel">
+        <div class="carousel-track">
+            <div class="carousel-slide" style="background-image: url('images/年画展示赵公镇宅.jpg');">
+                <div class="carousel-content">
+                    <h1 class="font-calligraphy">千年传承 · 匠心年画</h1>
+                    <p>探索开封木版年画的历史渊源与文化价值</p>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('images/简介老字号.jpg');">
+                <div class="carousel-content">
+                    <h1 class="font-calligraphy">民俗瑰宝</h1>
+                    <p>传承千年的中原民间艺术瑰宝</p>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: url('images/传承人张连生.jpg');">
+                <div class="carousel-content">
+                    <h1 class="font-calligraphy">匠心独运</h1>
+                    <p>一刀一刻绘就中华传统文化画卷</p>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="carousel-btn prev">‹</button>
+        <button type="button" class="carousel-btn next">›</button>
+        <div class="carousel-dots"></div>
+    </div>
+    </section>
+
+    <div class="detail-page">
+        <section>
+            <div class="detail-section fade-in-section slide-left">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>历史渊源</h3>
+                </div>
+                <div class="detail-content reverse">
+                    <div class="detail-image image-container">
+                        <img src="images/简介历史渊源.jpg" alt="木版年画历史" loading="lazy" decoding="async">
+                        <div class="image-tooltip">图片来源：实践团拍摄于万同新店</div>
+                    </div>
+                    <div class="detail-text">
+                        <p>开封木版年画<strong>诞生于唐，兴于宋，鼎盛于明</strong>，是中国木版年画的鼻祖，距今已有千余年历史<sup class="ref-cite">[1]</sup><sup class="ref-cite">[2]</sup>。北宋初年，都城东京汴梁为全国政治、经济、文化中心，庞大的市民阶层与活跃的世俗文艺为年画创作提供了丰厚土壤；加之雕版印刷术的成熟，年画由笔画转向刻版印刷，盛况空前。据<strong>沈括《梦溪笔谈·补笔谈》</strong>记载：北宋神宗<strong>熙宁五年（1072）</strong>，"上令画工摹拓镌板，印赐两府辅臣各一本……是岁除夜，遣入内供奉官梁楷就东西府给赐钟馗之象"，是为木版年画见于文献的早期明证<sup class="ref-cite">[3]</sup><sup class="ref-cite">[5]</sup>。另据宋人孟元老<strong>《东京梦华录》</strong>卷十《十二月》载："近岁节，市井皆印卖门神、钟馗、桃板、桃符及财门钝驴、回头鹿马、天行帖子"，可见北宋东京年关时节木版年画已进入规模化市售阶段<sup class="ref-cite">[4]</sup><sup class="ref-cite">[5]</sup>。</p>
+                        <p>北宋末年金兵南侵，东京沦陷，年画艺人流散，木版年画业迁至城东南四十五里的<strong>朱仙镇</strong>。明清时期朱仙镇借贾鲁河漕运之便，跻身"中国四大名镇"之列，成为中原商业重镇，年画作坊逾<strong>三百家</strong>，买卖兴隆、声名远播<sup class="ref-cite">[1]</sup>。民国初年镇上仍有作坊四十余家、从业者两千余人；抗日战争爆发前夕，年画业迁回开封，掀起第三次繁荣高潮。1949 年后，开封市先后成立开封年画社、河南朱仙镇木版年画社，对传统工艺进行挖掘整理，现已挖掘、整理出年画老版二百二十余块，重新印制历史老版年画三百多套<sup class="ref-cite">[1]</sup>；<strong>2011 年建成"中国朱仙镇年画博物馆"</strong>，系统保护与展示这一千年技艺。</p>
+                        <div class="highlight">
+                            <p><i class="fas fa-hourglass-start"></i> 历史演变：</p>
+                            <ul>
+                                <li><strong>唐</strong>：孕育萌芽，民间刻印技艺初现</li>
+                                <li><strong>北宋</strong>：兴起繁荣，东京汴梁为刻版年画中心，熙宁五年《补笔谈》见诸文献</li>
+                                <li><strong>明清</strong>：鼎盛巅峰，朱仙镇作坊逾三百家，享誉中原</li>
+                                <li><strong>民国</strong>：迁回开封，在动荡中坚守传承</li>
+                                <li><strong>现代</strong>：1949 年后成立年画社；2006 年列入国家级非遗；2011 年建成年画博物馆</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section fade-in-section slide-right">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-palette"></i></div>
+                    <h3>工艺特点</h3>
+                </div>
+                <div class="detail-content">
+                    <div class="detail-image image-container">
+                        <img src="images/简介工艺特点.jpg" alt="木版年画工艺展示" loading="lazy" decoding="async">
+                        <div class="image-tooltip">图片来源：今日头条《国家非物质文化遗产，朱仙镇木版年画制作过程大揭密》</div>
+                    </div>
+                    <div class="detail-text">
+                        <p>开封木版年画采用<strong>木版与镂版相结合、水印套色</strong>的传统工艺，色彩鲜艳、线条粗犷、构图饱满，具有浓郁的民间艺术风格<sup class="ref-cite">[1]</sup>。其制作分为<strong>起稿、雕版、印刷</strong>三大工序，每色一块版，需经多道工序方可完成一幅精美作品。刀技线条<strong>阴粗阳细</strong>、阴阳对比鲜明，尤其在神像画的衣纹处理上更为突出。朱仙镇木版年画十分讲究用色，以矿物、植物作原料，自行手工磨制颜料，磨出的颜料色彩纯净，以之印制的年画明快鲜艳、久不褪色<sup class="ref-cite">[1]</sup>。</p>
+                        <p>在艺术表现上，朱仙镇木版年画以简洁明快、夸张的手法塑造人物，形象高大、一身正气而不带媚态，典型特征为"<strong>头大身小、人大马矮</strong>"。画面饱满紧凑、主次分明，采用中国画的<strong>散点透视法</strong>，呈现出匀实对称的装饰之美，别于宫廷文人画温文尔雅的格调。学者研究指出，朱仙镇木版年画以其悠久的历史、丰富的题材内容与深厚的文化艺术价值，被视为"木版年画鼻祖""民间艺术的活化石"<sup class="ref-cite">[5]</sup>。</p>
+                        <div class="highlight">
+                            <p><i class="fas fa-star"></i> 主要工艺特点：</p>
+                            <ul>
+                                <li><strong>水印套色</strong>：木版与镂版结合，先淡后浓依次套印，色彩层次分明</li>
+                                <li><strong>六色体系</strong>：以黑、黄、红、丹、绿、紫六色为主，对比强烈</li>
+                                <li><strong>线条粗犷</strong>：阴粗阳细，富有装饰性与视觉冲击力</li>
+                                <li><strong>构图饱满</strong>：散点透视，匀实对称，主次分明不繁琐</li>
+                                <li><strong>造型夸张</strong>："头大身小、人大马矮"，古朴生动</li>
+                                <li><strong>题材广泛</strong>：门神、神像人物、吉祥纳福、戏曲故事四大类</li>
+                            </ul>
+                        </div>
+                        <div class="highlight" style="border-left-color: var(--primary-gold); background: rgba(212, 175, 55, 0.1);">
+                            <p style="color: var(--warm-brown);"><i class="fas fa-quote-left"></i> 传统设色口诀：</p>
+                            <p style="color: var(--ink-black); font-weight: 500; margin-bottom: 0;">"紫占一，绿占二，黄三红四不能颠；水要鲜，色要艳，颜色不得出黑线。"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section fade-in-section fade-zoom">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-tools"></i></div>
+                    <h3>制作工具与原料</h3>
+                </div>
+                <div class="two-col-layout">
+                    <div class="sub-section">
+                        <h4><i class="fas fa-toolbox"></i> 制作工具</h4>
+                        <div class="tools-grid">
+                            <div class="tool-item">
+                                <div class="image-container">
+                                    <img src="images/简介梨木刻板.jpg" alt="梨木刻板" loading="lazy" decoding="async">
+                                    <div class="image-tooltip">图片来源：今日头条</div>
+                                </div>
+                                <h5>梨木刻板</h5>
+                                <p>年画雕版的木材必须选用<strong>上等坚实梨木</strong>，须生长 30 年以上、直径 35—45 公分。原木裁成厚约一寸的板材，经水浸泡 4—6 个月、晾干 2—3 个月方可使用；刨平后以枣核状穿钉拼合，为节省版料多两面雕刻<sup class="ref-cite">[6]</sup><sup class="ref-cite">[7]</sup>。</p>
+                            </div>
+                            <div class="tool-item">
+                                <div class="image-container">
+                                    <img src="images/简介刻刀.jpg" alt="刻刀" loading="lazy" decoding="async">
+                                    <div class="image-tooltip">图片来源：实践团拍摄于开封博物馆</div>
+                                </div>
+                                <h5>刻刀</h5>
+                                <p>雕刻工具早年多为艺人自行制作，包括<strong>刻刀、净缝刀、文章锉</strong>（大小 10 余把）、<strong>巩锉</strong>（3 把）、刮刀、铲刀、敲锤等<sup class="ref-cite">[7]</sup>。镂刻讲究刀法：垂直下刀为"伐"、斜刻为"支"、上起为"挑"、补刻为"跟刀"，最后以文章锉"下空"、巩锉"净底"，版线深度保持 2.5 毫米<sup class="ref-cite">[7]</sup>。</p>
+                            </div>
+                            <div class="tool-item">
+                                <div class="image-container">
+                                    <img src="images/简介颜料.jpg" alt="颜料" loading="lazy" decoding="async">
+                                    <div class="image-tooltip">图片来源：实践团拍摄于开封博物馆</div>
+                                </div>
+                                <h5>颜料</h5>
+                                <p>以<strong>矿物、植物</strong>作原料自行手工磨制，磨出的颜料色彩纯净、明快鲜艳、久不褪色<sup class="ref-cite">[1]</sup>。用色多则 9 种、少则 5 种，完全就地取材；用黑、黄、红、丹、绿、紫六色为主，先淡后浓依次套印<sup class="ref-cite">[6]</sup>。</p>
+                            </div>
+                            <div class="tool-item">
+                                <div class="image-container">
+                                    <img src="images/简介纸张.jpg" alt="纸张" loading="lazy" decoding="async">
+                                    <div class="image-tooltip">图片来源：实践团拍摄于万同老店</div>
+                                </div>
+                                <h5>纸张</h5>
+                                <p>用纸讲究，画稿多用毛边纸或宣纸描画；印制年画选用<strong>四川夹江县生宣纸</strong>，吸水性好、能充分吸收颜料，印出的年画规整清晰<sup class="ref-cite">[8]</sup>。印刷时以印夹、管钉固定纸叠，用当地富有弹性的荻穗刷上色<sup class="ref-cite">[7]</sup>。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sub-section">
+                        <h4><i class="fas fa-leaf"></i> 原料选用与颜料炮制</h4>
+                        <p>开封木版年画的原料选用非常讲究，<strong>完全就地取材</strong>，以矿物和植物手工炮制，每一种颜料都经繁琐工序方得<sup class="ref-cite">[6]</sup>。其色彩强烈厚重、色泽鲜亮透明且经久不褪，是其区别于其他年画产地的核心特色之一<sup class="ref-cite">[7]</sup>。</p>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <i class="fas fa-fire"></i>
+                                <span><strong>松烟黑</strong>：松烟加面粉、浓茶水调糊发酵，兑水用石磨研磨（行话"拐水墨"），用时兑皮胶水，讲究者加冰糖、茶叶水，色泽乌黑发亮不起皱<sup class="ref-cite">[7]</sup></span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-leaf"></i>
+                                <span><strong>槐黄</strong>：取本地黑槐之花（槐米）暴晒晒干，拌石灰在铁锅爆炒，兑水加明矾熬煮一时辰，过滤沉淀而成，色泽沉着耐看<sup class="ref-cite">[7]</sup><sup class="ref-cite">[8]</sup></span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-gem"></i>
+                                <span><strong>广丹红</strong>：广丹粉兑水经六口缸顺次逐缸沉漂，直至颜色纯正，行话"漂广丹"，颜色经久不变<sup class="ref-cite">[7]</sup></span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-tree"></i>
+                                <span><strong>铜绿</strong>：生铜刨成铜末置潮湿土布包内生锈发绿，加五倍子、明矾、明胶熬制，用时再加槐黄调成绿色<sup class="ref-cite">[7]</sup></span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-spa"></i>
+                                <span><strong>葵紫</strong>：紫葵花、紫花地丁加五倍子、明矾、皮胶，加水煮沸过滤使用<sup class="ref-cite">[7]</sup></span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-tint"></i>
+                                <span><strong>苏木红</strong>：红苏木刨成刨花，加水煮沸滤出汁液而成，色泽温润<sup class="ref-cite">[7]</sup></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section fade-in-section slide-left">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-stream"></i></div>
+                    <h3>制作流程</h3>
+                </div>
+                <div class="process-flow">
+                    <div class="process-step">
+                        <div class="step-num">1</div>
+                        <div class="step-content">
+                            <h4>构思设计</h4>
+                            <p>根据题材要求，构思画面构图与内容，绘制精细画稿</p>
+                        </div>
+                        <i class="fas fa-pencil-alt step-icon"></i>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-num">2</div>
+                        <div class="step-content">
+                            <h4>复制上版</h4>
+                            <p>将画稿复制到梨木板上，确保图案清晰可辨</p>
+                        </div>
+                        <i class="fas fa-copy step-icon"></i>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-num">3</div>
+                        <div class="step-content">
+                            <h4>雕刻木版</h4>
+                            <p>使用刻刀分色刻制，每色一块版，需经数月完成</p>
+                        </div>
+                        <i class="fas fa-grip-lines step-icon"></i>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-num">4</div>
+                        <div class="step-content">
+                            <h4>调配颜料</h4>
+                            <p>按传统配方调配各色颜料，确保色彩鲜艳持久</p>
+                        </div>
+                        <i class="fas fa-fill-drip step-icon"></i>
+                    </div>
+                    <div class="process-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="process-step">
+                        <div class="step-num">5</div>
+                        <div class="step-content">
+                            <h4>套色印刷</h4>
+                            <p>依次套印各色，完成一幅精美的木版年画作品</p>
+                        </div>
+                        <i class="fas fa-print step-icon"></i>
+                    </div>
+                </div>
+                <p class="process-note">每一幅木版年画的制作都需要经过精心的设计和制作，从画稿到成品需要数天甚至数月的时间，凝聚着匠人对艺术的执着追求。</p>
+            </div>
+
+            <div class="detail-section fade-in-section slide-right">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-heart"></i></div>
+                    <h3>文化价值</h3>
+                </div>
+                <div class="value-cards">
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-landmark"></i></div>
+                        <h4>民俗文化价值</h4>
+                        <p>开封木版年画不仅是一种艺术形式，更是承载着丰富的民俗文化和历史记忆。它反映了人们对美好生活的向往，涵盖神话传说、历史故事、戏曲人物、吉祥图案等题材，是中华民族优秀传统文化的重要组成部分。</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-paint-brush"></i></div>
+                        <h4>艺术价值</h4>
+                        <p>开封木版年画以其独特的艺术风格和精湛的制作技艺，成为中国民间艺术的瑰宝。它的色彩运用、线条处理、构图设计等方面都具有很高的艺术水准，是研究中国传统美术的重要素材。</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>传承保护价值</h4>
+                        <p><strong>2006 年</strong>，朱仙镇木版年画入选第一批国家级非物质文化遗产代表性项目名录（<strong>项目编号 Ⅶ-7</strong>，申报地区河南省开封市）<sup class="ref-cite">[1]</sup><sup class="ref-cite">[2]</sup>。2011 年建成"中国朱仙镇年画博物馆"，通过建立传承基地、培养新一代传承人，这门古老艺术得以系统保护与活态传承。研究亦表明，面对市场需求萎缩、人才断层等现实困境，构建"政府+企业+传承人"联动模式与"文创开发+文旅融合"创新路径，是推动其可持续发展的关键<sup class="ref-cite">[5]</sup>。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-section fade-in-section slide-left">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-store"></i></div>
+                    <h3>老字号画店与历史地位</h3>
+                </div>
+                <div class="detail-content detail-content-shops">
+                    <div class="detail-text">
+                        <p>明清至民国年间，朱仙镇与开封涌现出一批久负盛名的年画老字号画店。朱仙镇老店有<strong>万通、晋涌泰、天兴德、德盛昌、天义德、天成德、大天成、二天成、得源长、万盛、三成义</strong>等；抗战前迁回开封后，著名老店有<strong>汇川、振源永、云记、鸿记、天福利</strong>等，多集中于东大街、西大街、中山路和书店街一带。</p>
+                        <p>在中国年画谱系中，民间四大年画指<strong>四川绵竹、苏州桃花坞、天津杨柳青、潍坊杨家埠</strong>，而开封朱仙镇木版年画因其渊源最早，被誉为<strong>"中国木版年画的鼻祖"</strong>，在中国民间美术史上具有不可替代的源头地位<sup class="ref-cite">[1]</sup><sup class="ref-cite">[2]</sup>。朱仙镇木版年画与天津杨柳青、苏州桃花坞、山东潍坊等地的民间年画，在历史上为繁荣我国的民族文化先后起过重要作用，距今已有近千年的历史<sup class="ref-cite">[2]</sup>。</p>
+                        <div class="highlight">
+                            <p><i class="fas fa-medal"></i> 历史地位：</p>
+                            <ul>
+                                <li><strong>中国木版年画鼻祖</strong>：渊源最早，影响深远</li>
+                                <li><strong>国家级非遗</strong>：2006 年第一批名录，序号 306 / Ⅶ-7</li>
+                                <li><strong>中原民间艺术瑰宝</strong>：构图饱满、色彩浓艳、古朴夸张</li>
+                                <li><strong>活态传承</strong>：2011 年建成中国朱仙镇年画博物馆</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="detail-image image-container">
+                        <img src="images/简介老字号.jpg" alt="朱仙镇木版年画代表作" loading="lazy" decoding="async">
+                        <div class="image-tooltip">图片来源：美篇</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="references-section fade-in-section">
+        <div class="ref-title"><i class="fas fa-book-bookmark"></i> 参考文献与出处</div>
+        <p class="ref-subtitle">本页内容主要参考以下权威学术资源与官方资料，引用以正文上标 [n] 标注</p>
+        <ol class="ref-list">
+            <li>中国非物质文化遗产网. 朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心. <a href="https://www.ihchina.cn/project_details/13906.html" target="_blank" rel="noopener">https://www.ihchina.cn/project_details/13906.html</a></li>
+            <li>河南省非物质文化遗产保护中心. 豫见传统之美——朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心.</li>
+            <li>(宋)沈括. 梦溪笔谈·补笔谈(卷三)[M]. 北京：中华书局.</li>
+            <li>(宋)孟元老. 东京梦华录(卷十·十二月)[M]. 北京：中华书局.</li>
+            <li>张奎. 朱仙镇木版年画创新发展路径探析[J]. 郑州轻工业学院学报(社会科学版), 2016, 17(6): 92-99.</li>
+            <li>祥符区人民政府. 朱仙镇木版年画[EB/OL]. <a href="https://www.xiangfuqu.gov.cn/kfsxfqwz/msyc/pc/content/content_1878635824010838016.html" target="_blank" rel="noopener">https://www.xiangfuqu.gov.cn/kfsxfqwz/msyc/pc/content/content_1878635824010838016.html</a></li>
+            <li>冯骥才. 中国木版年画集成·朱仙镇卷[M]. 北京：中华书局. (制作工艺与工具材料)</li>
+            <li>张继中（口述）. 朱仙镇木版年画里的新年记忆[EB/OL]. 新华网河南频道, 2018.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="booking.html">线上预约</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=3"></script>
+    <script src="script.js"></script>
+    <script>
+    (function(){
+        const track = document.querySelector('.carousel-track');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dotsContainer = document.querySelector('.carousel-dots');
+        let current = 0, timer;
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            if(i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goTo(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function goTo(i) {
+            current = (i + slides.length) % slides.length;
+            track.style.transform = `translateX(-${current * 100}%)`;
+            dotsContainer.querySelectorAll('span').forEach((d, idx) => d.classList.toggle('active', idx === current));
+            resetTimer();
+        }
+        function next() { goTo(current + 1); }
+        function prev() { goTo(current - 1); }
+        function resetTimer() { clearInterval(timer); timer = setInterval(next, 4000); }
+
+        document.querySelector('.prev').addEventListener('click', prev);
+        document.querySelector('.next').addEventListener('click', next);
+
+        resetTimer();
+    })();
+    </script>
+    <script>
+    (function(){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    })();
+    </script>
+</body>
+</html>

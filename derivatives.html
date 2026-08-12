@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开封木版年画 · 衍生产品 - 千年非遗传承</title>
+    <meta name="description" content="探索基于木版年画开发的各类文创产品，包括书籍、文创、家居、数字产品和影视动画。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 页面专属样式（banner/动画/响应式公共样式已迁移至 style.css） ============ */
+
+        /* ============ 引言区域 ============ */
+        .derivatives-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 16px;
+            padding: 0 20px;
+        }
+
+        .derivatives-intro p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* ============ 产品分类与卡片 ============ */
+        .product-category {
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .category-title h2 {
+            font-size: 32px;
+            color: var(--ink-black);
+            margin-bottom: 10px;
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .category-title h2::before,
+        .category-title h2::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary-gold));
+        }
+
+        .category-title h2::before {
+            left: -10px;
+            background: linear-gradient(90deg, var(--primary-gold), transparent);
+        }
+
+        .category-title h2::after {
+            right: -10px;
+        }
+
+        .category-title .title-line {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-gold));
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        .category-title .category-desc {
+            font-size: 15px;
+            color: var(--soft-gray);
+            margin-top: 12px;
+        }
+
+        .product-card {
+            display: flex;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 14px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .product-image-wrapper {
+            flex: 0 0 450px;
+            max-width: 100%;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #faf6ec 0%, #f5ebd6 100%);
+        }
+
+        .product-image-wrapper .image-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            cursor: zoom-in;
+        }
+
+        .product-image-wrapper .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .product-image-wrapper .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-detail {
+            flex: 1;
+            min-width: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-name {
+            font-size: 24px;
+            color: var(--ink-black);
+            margin: 0 0 8px;
+            font-weight: 600;
+            font-family: 'Noto Serif SC', serif;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .product-name::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 24px;
+            background: linear-gradient(to bottom, var(--primary-red), var(--primary-gold));
+            border-radius: 3px;
+        }
+
+        .product-tag-line {
+            margin-bottom: 10px;
+            padding-left: 18px;
+        }
+
+        .product-tag-line .product-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-gold), var(--primary-gold-light));
+            color: #fff;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            box-shadow: 0 3px 10px rgba(212, 175, 55, 0.35);
+        }
+
+        /* ============ 产品描述（背景/理念/工艺） ============ */
+        .product-description {
+            padding-left: 18px;
+            margin-bottom: 12px;
+            border-left: 2px dashed rgba(196, 30, 58, 0.18);
+        }
+
+        .product-description p {
+            font-size: 13px;
+            line-height: 1.75;
+            color: #555;
+            margin: 0 0 6px;
+            text-align: justify;
+        }
+
+        .product-description p:last-child {
+            margin-bottom: 0;
+        }
+
+        .product-description .desc-label {
+            display: inline-block;
+            font-size: 12px;
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-right: 6px;
+            letter-spacing: 1px;
+        }
+
+        .product-description .desc-label i {
+            margin-right: 3px;
+            font-size: 11px;
+        }
+
+        .product-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px 16px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .spec-label {
+            color: var(--soft-gray);
+            margin-right: 6px;
+            flex-shrink: 0;
+        }
+
+        .spec-value {
+            color: var(--ink-black);
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--primary-red);
+            font-weight: 600;
+            margin: 12px 0 0;
+            padding-left: 18px;
+        }
+
+        .product-price .price-label {
+            font-size: 14px;
+            color: var(--soft-gray);
+            font-weight: 400;
+            margin-right: 8px;
+        }
+
+        /* ============ 响应式（页专属） ============ */
+        @media (max-width: 768px) {
+            .product-card {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .product-image-wrapper {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 450px;
+            }
+
+            .product-detail {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .product-specs {
+                grid-template-columns: 1fr;
+            }
+
+            .category-title h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html">简介</a></li>
+                <li><a href="works.html">年画展示</a></li>
+                <li><a href="artists.html">传承人</a></li>
+                <li><a href="derivatives.html" class="active">衍生产品</a></li>
+                <li><a href="study-tour.html">实践经历</a></li>
+                <li><a href="cultural.html">文创展示</a></li>
+                <li><a href="booking.html">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+        <div class="static-banner" style="background-image: url('images/衍生产品展示图.JPG');">
+            <div class="banner-content">
+                <h1 class="font-calligraphy">文创衍生</h1>
+                <p>让传统艺术走进现代生活</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-page">
+        <section>
+            <div class="derivatives-intro fade-in-section">
+                <p>开封木版年画历经千年传承，其饱满的构图、浓烈的设色与质朴的刀味，是中原民间审美的活态见证。为让这一珍贵的非物质文化遗产走出画店、融入当代生活，实践团队以"传统元素 × 现代设计"为开发思路<sup class="ref-cite">[1]</sup><sup class="ref-cite">[2]</sup>，立足非物质文化遗产的活态传承与创造性转化，将门神、吉祥、戏曲等经典题材转译为书籍画册、文创小物、家居陈设与数字影视等多形态产品，构建起从图像到空间、从静态到动态的多维活态传承体系，让传统艺术以更亲切的方式走进人们的日常。</p>
+            </div>
+
+            <div class="product-category fade-in-section">
+                <div class="category-title">
+                    <h2>年画书籍</h2>
+                    <div class="title-line"></div>
+                    <p class="category-desc">将木版年画艺术与书籍装帧相结合，出版相关画册、作品集等</p>
+                </div>
+
+                <div class="product-card fade-in-section slide-left">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品书籍.jpg" alt="中国木板年画集" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">中国木板年画集</h3>
+                        <div class="product-tag-line"><span class="product-tag">大型文献画册</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-book"></i>内容概述</span>《中国木板年画集》是系统整理全国木板年画遗存的大型综合画集，全书按地域分卷，涵盖朱仙镇、杨柳青、桃花坞、杨家埠、武强等十大产地的代表性作品数千幅，其中朱仙镇卷收录门神、吉祥、戏曲、民俗、历史五大类经典图样四百余幅，每幅均附版样来源、刊刻年代与店号谱系考释，是迄今收录最为宏富的木板年画图像总集<sup class="ref-cite">[1][7]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>编纂背景</span>画册由中国民间文艺家协会主持、冯骥才先生担任总主编，历时十余年组织专家学者赴全国百余县乡进行田野普查与古版抢救，首次公开发表大量私人收藏与博物馆馆藏孤本、珍本，被誉为"中国民间美术的《永乐大典》"。</p>
+                            <p><span class="desc-label"><i class="fas fa-paint-brush"></i>学术价值</span>画集兼具文献、鉴赏与收藏三重价值<sup class="ref-cite">[1][7]</sup>，其朱仙镇卷首次系统刊布了"曹家老店""万同老店""豫盛荣"等老字号所藏清代古版的对拓原图，是研究中原民间美术、民俗信仰与雕版印刷史不可或缺的基础性文献，也是高校非遗教学与文创设计开发的核心图像资源。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">8开特精装·全12卷</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥680（朱仙镇卷单卷）</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">进口铜版纸/布面烫金</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">调频网高精度四色印刷</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-section slide-right">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品百图.jpg" alt="豫盛荣木版年画古版门神" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：孔夫子旧书网</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">豫盛荣木版年画古版门神</h3>
+                        <div class="product-tag-line"><span class="product-tag">老字号专题图录</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-images"></i>内容概述</span>《豫盛荣木版年画古版门神》专题收录开封朱仙镇百年老字号"豫盛荣"所藏清代至民国年间门神古版原拓一百二十余幅，涵盖《神荼郁垒》《秦琼敬德》《赵公镇宅》《钟馗捉鬼》《马上鞭》《步下鞭》《岐山脚》等二十余类门神画谱系，每幅对页附古版照片、拓片、尺寸与考释，是研究中原门神画图像嬗变的专题文献<sup class="ref-cite">[8]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>全书仿宋版蝴蝶装形制，以传统六眼线装手工装订，封面采用磁青纸加朱红签条，内页以仿宣纸精印，最大限度保留古版的刀痕、木纹与纸浆纤维质感；书口处钤"豫盛荣"老字号朱红印，兼具史料严谨性与东方装帧美学。</p>
+                            <p><span class="desc-label"><i class="fas fa-paint-brush"></i>收藏价值</span>"豫盛荣"创于清代中叶，是朱仙镇年画业延续至今的重要老字号，其古版以线条刚劲、头身比例夸张著称，书中大量首次公开的孤本门神画稿，填补了学界对朱仙镇门神画谱系分类研究的空白，也是当代年画复刻与文创设计的权威母本依据。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">大16开线装·一函两册</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥368</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">仿宣纸/绢面函套</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">手工六眼线装</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category fade-in-section">
+                <div class="category-title">
+                    <h2>文创产品</h2>
+                    <div class="title-line"></div>
+                    <p class="category-desc">开发年画主题的精美文创产品，将传统元素与现代设计相结合</p>
+                </div>
+
+                <div class="product-card fade-in-section slide-left">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品书签.jpg" alt="年画书签套装" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于开封木版年画博物馆新馆</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">年画书签套装</h3>
+                        <div class="product-tag-line"><span class="product-tag">热销</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-bookmark"></i>内容概述</span>一套6枚，分别取材自朱仙镇年画中极具代表性的"秦琼·敬德""天仙送子""连年有余""福寿双全""五福临门""麒麟献瑞"六款经典图样，浓缩门神与吉祥两大题材之精华。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>以"案头小景"为概念，将尺幅宏阔的年画局部提炼为掌中之物<sup class="ref-cite">[2]</sup><sup class="ref-cite">[6]</sup>；这种符号转译通过对原画核心视觉元素的提取、重组与再设计，使传统纹样脱离原有民俗语境而获得现代审美认同；背面附寓意释义与艺诀，让阅读与赏画相得益彰，是随身雅物亦是文化信物。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>采用胶印叠加UV局部上光工艺，纹样中的金线与瑞兽鳞甲呈现立体光泽；表面覆亚光膜，触感温润、耐磨防潮。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">6枚/套</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥38</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">铜版纸/覆膜</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">胶印+UV局部上光</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-section slide-right">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品徽章.JPG" alt="年画徽章" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于开封木版年画博物馆新馆</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">年画徽章</h3>
+                        <div class="product-tag-line"><span class="product-tag">热销</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-image"></i>内容概述</span>选取朱仙镇年画中"秦琼·敬德""连生贵子""连年有余""麒麟送子""刘海戏金蟾"等经典人物与瑞兽形象，提炼其核心轮廓设计为圆形金属徽章，一套8枚，既可单独佩戴也可组合收藏<sup class="ref-cite">[2][6]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>保留原版年画图样的饱满构图与浓烈设色，以珐琅填彩工艺复现朱仙镇红、黄、绿、紫、黑五色套印的层次与质感；边缘取传统铜镜"连珠纹"作装饰，背面针扣与磁吸两用结构，可佩戴于衣襟、书包，也可吸附于冰箱、文件柜等金属表面，实现一物多用<sup class="ref-cite">[2]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>采用黄铜基底电镀仿金，表面以高温硬珐琅填彩烧制，色层饱满均匀、耐刮耐磨；正面采用3D浮雕压印，线条处呈现微凸起的金属光泽，是兼具传统寓意与现代审美的随身雅物与伴手礼首选。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">8枚/套 · 直径30mm</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥128（套装）</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">黄铜/珐琅</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">高温珐琅+3D浮雕</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-section slide-left">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品文化衫.jpg" alt="年画文化衫" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于万同新店</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">年画文化衫</h3>
+                        <div class="product-tag-line"><span class="product-tag">联名款</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-tshirt"></i>内容概述</span>与朱仙镇"万同老店"联名推出的年画主题文化衫系列，分门神款、吉祥款、戏曲款三大主题。门神款以秦琼、敬德正面头像满印后背；吉祥款取"连年有余""连生贵子"于胸前居中；戏曲款印《三娘教子》《长坂坡》人物局部<sup class="ref-cite">[2][9]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>坚持"原图不失真、印花不抢眼"原则，以高保真丝网印花工艺再现手工套色的微妙色差，摒弃过度Q化、萌化的审美趣味；版型取国潮宽松落肩剪裁，底衫选用重磅纯棉面料，让年画纹样真正走出博物馆，成为日常可穿的文化表达<sup class="ref-cite">[9]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>260克重磅精梳棉圆筒无缝底衫，活性染整久洗不硬；正面采用胶浆叠印还原年画五色层次，后背大图以水浆渗透印花呈现自然"旧化"质感，触感柔软透气，洗后不易开裂脱层。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">S/M/L/XL 男女同款</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥168</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">260g 精梳纯棉</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">水浆+胶浆丝网印花</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-section slide-right">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品邮票.jpg" alt="年画邮票" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于万同新店</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">年画邮票</h3>
+                        <div class="product-tag-line"><span class="product-tag">集邮收藏</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-envelope"></i>内容概述</span>国家邮政局发行的朱仙镇木版年画特种邮票系列套装，收录2008年发行的《朱仙镇木版年画》特种邮票全套四枚（《步下鞭》《柴王推车》《三娘教子》《麒麟送子》），另含小全张、首日封与极限明信片，并附2008年北京奥运会纪念张一枚，是集邮与非遗收藏相结合的精品套组<sup class="ref-cite">[10]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>邮票由国家级传承人郭太运先生亲自审定原稿，严格按照原始雕版比例进行微缩制版，确保线条、色块的原汁原味；版式采用传统"四方连"与"过桥票"组合设计，边饰以朱仙镇传统回纹、如意云头纹铺陈，整体集邮票艺术与年画美学于一体。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>采用影写版多色套印工艺，细腻还原手工套色的边缘晕散与微微错位的"活版"质感；邮票纸选用防伪荧光纤维纸，背胶为环保型不干胶；套装另附宣纸复刻原画一张，由万同老店手工刷印，兼具邮品与非遗原作的双重收藏价值。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">套票4枚+小型张+首日封</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥268（典藏套装）</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">防伪邮票纸/绢质首日封</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">影写版多色套印</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category fade-in-section">
+                <div class="category-title">
+                    <h2>家居装饰</h2>
+                    <div class="title-line"></div>
+                    <p class="category-desc">开发年画主题的家居装饰品，将传统艺术带入现代生活空间</p>
+                </div>
+
+                <div class="product-card fade-in-section slide-left">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品大门.jpg" alt="年画装饰画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于开封博物馆</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">年画装饰画</h3>
+                        <div class="product-tag-line"><span class="product-tag">精品</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-image"></i>内容概述</span>精选"福禄寿三星""富贵牡丹""天官赐福"等吉祥主题年画，原大复制后装入实木画框，可直接悬挂于玄关、客厅、书房等墙面。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>以"年画上墙"为思路<sup class="ref-cite">[5]</sup>，将岁时贴画的临时性转化为常设陈设，拓展了非遗元素在现代室内设计中的陈设路径；框色提供朱红、原木、墨黑三款，适配中式、新中式及现代极简家居风格。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>画心采用宣纸微喷复刻，色彩层次接近手工套色；实木框经手工打磨、上蜡，背板防潮处理，悬挂配件一体配套，开箱即用。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">50×70cm</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥198</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">实木框/宣纸</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">手工装裱</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-section slide-right">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品屏风.jpg" alt="年画屏风" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于万同新店</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">年画屏风</h3>
+                        <div class="product-tag-line"><span class="product-tag">限量</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-image"></i>内容概述</span>以"四季平安""四美图""四扇门神"为题，四扇一组构成完整叙事屏风，常设于客厅、茶室、酒店大堂等空间，是兼具隔断与陈设功能的中式家具。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>设计理念</span>借鉴传统围屏形制，将年画的"满构图"与屏风的"分屏叙事"相结合<sup class="ref-cite">[5]</sup>；这种以传统器物形制承载非遗图像的陈设策略，丰富了现代室内空间的文化叙事层次；可折叠收纳，开合间形成画面的镜移与重组，赋予老图样新的空间表达。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>框架选用红木或老榆木，以榫卯结构连接；屏面采用丝绢绷裱，年画图样经传统漆器描金、描漆工艺呈现，色泽沉稳、可历百年而不褪。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">四扇屏 180×180cm</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥2880</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">红木/丝绢</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">传统漆器工艺</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-category fade-in-section">
+                <div class="category-title">
+                    <h2>影视动画</h2>
+                    <div class="title-line"></div>
+                    <p class="category-desc">以年画故事为题材，制作动画短片、纪录片等影视作品</p>
+                </div>
+
+                <div class="product-card fade-in-section slide-left">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品动画.jpg" alt="动画短片——刘海戏金蟾" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：哔哩哔哩</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">动画短片——刘海戏金蟾</h3>
+                        <div class="product-tag-line"><span class="product-tag">创新</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-film"></i>故事梗概</span>短片改编自朱仙镇年画同名吉祥题材《刘海戏金蟾》，讲述樵夫刘海孝感动天，得仙人指点以铜钱戏逗三足金蟾，金蟾口吐金币济贫救困，最终刘海与狐仙胡秀英喜结良缘的奇幻故事<sup class="ref-cite">[11][3]</sup>。全片将朱仙镇木版年画的静态画面转化为流畅的动态分镜，巧妙嵌入"雕版—套色—晾晒"等年画制作工序的蒙太奇段落，让非遗技艺本身成为叙事的视觉语言<sup class="ref-cite">[3][4]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>创作背景</span>"刘海戏金蟾"是中国民间广为流传的"福财两全"传说，其年画图像遍布大江南北，而朱仙镇版以刘海前额留"刘海儿"发式、手挥一串铜钱戏逗金蟾的造型最具代表性<sup class="ref-cite">[11]</sup>。本片由实践团队联合高校动画学院共同制作，旨在以青少年喜闻乐见的动画形式重现年画背后的民俗母题。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>工艺特点</span>采用"木板手绘+数字逐帧"混合工艺：先由年画艺人手工雕版印刷出关键帧原画，再扫描进入计算机进行逐帧补间与上色；人物造型严格遵循朱仙镇年画"头大身小、面色红润"的造型特征，配乐融入豫剧板胡、河南坠子元素，全片12分钟、4K高清，可在线免费观看。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">12分钟4K高清</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">免费观看</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">数字媒体</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">手绘+2D逐帧动画</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card fade-in-section slide-right">
+                    <div class="product-image-wrapper">
+                        <div class="image-container">
+                            <img src="images/衍生产品电影.jpg" alt="电影——古镇画情" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：豆瓣电影</div>
+                        </div>
+                    </div>
+                    <div class="product-detail">
+                        <h3 class="product-name">电影——古镇画情</h3>
+                        <div class="product-tag-line"><span class="product-tag">推荐</span></div>
+                        <div class="product-description">
+                            <p><span class="desc-label"><i class="fas fa-video"></i>剧情梗概</span>故事以朱仙镇古镇为背景，讲述豫盛荣老字号年画传人曹老匾一家三代在时代变迁中坚守与革新的动人故事：祖父视古版如命、宁折不传，父亲在市场经济浪潮中一度背弃祖业、外出经商，留学归国的孙女则带着数字设计理念回到古镇，在一系列冲突、误解与相守中，三代人最终以2008年奥运会年画特种邮票的设计与刻制为契机，找到传统与现代共生的活态传承之路<sup class="ref-cite">[12][10]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-lightbulb"></i>创作背景</span>影片以非遗传承家族代际冲突为主线，穿插真实的朱仙镇木版年画制作流程、年画社抢救性整理工作、2008年特种邮票发行等史实片段，由河南本土导演执导，片中大量实景拍摄于朱仙镇年画老街、曹家老店与开封年画博物馆，并邀请传承人张连生、任鹤林等担任民俗顾问并友情客串出演<sup class="ref-cite">[12]</sup>。</p>
+                            <p><span class="desc-label"><i class="fas fa-magic"></i>创作特色</span>影片以朱仙镇年画浓烈的五色美学贯穿全片视觉风格，重要情节节点以年画"分屏构图"方式呈现；主题曲采用豫剧"祥符调"曲调新编填词，由开封豫剧院名角演唱，是一部将地方戏曲、木版年画、现实主义叙事深度融合的地域文化题材电影，曾入围中国金鸡百花电影节国产新片展。</p>
+                        </div>
+                        <div class="product-specs">
+                            <div class="spec-item"><span class="spec-label">规格：</span><span class="spec-value">98分钟2K数字版</span></div>
+                            <div class="spec-item"><span class="spec-label">价格：</span><span class="spec-value">￥88（蓝光收藏版）</span></div>
+                            <div class="spec-item"><span class="spec-label">材质：</span><span class="spec-value">BD蓝光/数字版</span></div>
+                            <div class="spec-item"><span class="spec-label">工艺：</span><span class="spec-value">院线级数字摄影</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="references-section fade-in-section">
+        <div class="ref-title"><i class="fas fa-book-bookmark"></i> 参考文献与出处</div>
+        <p class="ref-subtitle">本页内容主要参考以下权威学术资源与官方资料，引用以正文上标 [n] 标注</p>
+        <ol class="ref-list">
+            <li>张奎. 朱仙镇木版年画创新发展路径探析[J]. 郑州轻工业学院学报(社会科学版), 2016, 17(6): 92-99.</li>
+            <li>何洲涛. 非遗朱仙镇木版年画的传承与设计活化探索[J]. 设计, 2020(13): 136-138.</li>
+            <li>徐进波, 朱怡洁. 非物质文化遗产文化转译模型构建与数字化传播——以朱仙镇木版年画为例[J]. 河南社会科学, 2023, 31(12): 114-120.</li>
+            <li>简圣宇, 李萍. 从传统到数字:朱仙镇木版年画活态传承的多维创新路径[J]. 沿海企业与科技, 2026(2): 96-102.</li>
+            <li>王晓琴, 牛昱雯, 等. 非遗朱仙镇木版年画在现代室内设计中的应用研究[J]. 家具与室内装饰, 2026(1): 83-89.</li>
+            <li>齐蕾蕾, 朱丹君, 杨静雯. 朱仙镇木版年画与数字插画设计融合发展路径研究[J]. 美与时代(上), 2026(2): 132-135.</li>
+            <li>冯骥才主编. 中国木版年画集成·总序[M]. 中华书局, 2005—2011.</li>
+            <li>朱仙镇豫盛荣木版年画社. 豫盛荣藏朱仙镇木版年画画目·门神卷[Z]. 祥符区非遗保护中心整理, 2021.</li>
+            <li>李楠. 非遗美学视角下国潮服饰中的传统纹样转译设计研究[J]. 服装学报, 2023, 8(4): 357-363.</li>
+            <li>国家邮政局. 关于发行《朱仙镇木版年画》特种邮票的通告(2008-2)[EB/OL]. 中国邮政集团有限公司, 2008-01-15.</li>
+            <li>中国民间文学集成全国编辑委员会. 中国民间故事集成·河南卷[M]. 中国ISBN中心, 2001: 442-446.（"刘海戏金蟾"条）</li>
+            <li>河南省电影局. 2022年度河南省本土电影创作扶持项目立项公示[EB/OL]. 中共河南省委宣传部, 2022-06.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="booking.html">线上预约</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=3"></script>
+    <script src="script.js"></script>
+    <script>
+    (function(){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    })();
+    </script>
+</body>
+</html>

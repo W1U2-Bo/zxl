@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开封木版年画 · 年画展示 - 千年非遗传承</title>
+    <meta name="description" content="按题材浏览开封木版年画作品，欣赏门神、吉祥、戏曲、民俗等经典作品。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 作品展示区样式（banner/动画/响应式公共样式已迁移至 style.css） ============ */
+        .featured-work {
+            margin-bottom: 20px;
+        }
+
+        .work-display {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .featured-work:nth-child(even) .work-display {
+            flex-direction: row-reverse;
+        }
+
+        .work-display:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .work-image-wrap {
+            flex: 0 0 450px;
+            max-width: 100%;
+        }
+
+        .work-image-wrap .image-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            cursor: zoom-in;
+        }
+
+        .work-image-wrap .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .work-image-wrap .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .work-info-panel {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .work-category-tag {
+            display: inline-block;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+
+        .work-info-panel h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: var(--ink-black);
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .work-info-panel h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--primary-red), var(--primary-gold));
+            border-radius: 3px;
+        }
+
+        .work-info-panel p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 14px;
+            font-size: 15px;
+            text-align: justify;
+        }
+
+        .work-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(196, 30, 58, 0.2);
+        }
+
+        .work-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--soft-gray);
+            font-size: 14px;
+        }
+
+        .work-meta i {
+            color: var(--primary-red);
+        }
+
+        /* ============ 响应式（页专属） ============ */
+        @media (max-width: 900px) {
+            .work-display,
+            .featured-work:nth-child(even) .work-display {
+                flex-direction: column;
+                padding: 18px;
+                gap: 16px;
+                align-items: center;
+            }
+
+            .work-image-wrap {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 450px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .work-display {
+                padding: 14px;
+            }
+
+            .work-info-panel h2 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html">简介</a></li>
+                <li><a href="works.html" class="active">年画展示</a></li>
+                <li><a href="artists.html">传承人</a></li>
+                <li><a href="derivatives.html">衍生产品</a></li>
+                <li><a href="study-tour.html">实践经历</a></li>
+                <li><a href="cultural.html">文创展示</a></li>
+                <li><a href="booking.html">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+        <div class="static-banner" style="background-image: url('images/年画展示奥运.jpg');">
+            <div class="banner-content">
+                <h1 class="font-calligraphy">年画展示</h1>
+                <p>领略开封木版年画的艺术魅力，感受千年匠心</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-page">
+        <section>
+            <div class="filter-bar works-filter" style="max-width:1200px;margin:0 auto 50px;">
+                <div class="filter-title"><i class="fas fa-tags"></i> 题材分类</div>
+                <div class="filter-tabs">
+                    <button type="button" class="filter-tab active" data-filter="featured">精选</button>
+                    <button type="button" class="filter-tab" data-filter="menshen">门神类</button>
+                    <button type="button" class="filter-tab" data-filter="jixiang">祈福类</button>
+                    <button type="button" class="filter-tab" data-filter="xiqu">文化类</button>
+                    <button type="button" class="filter-tab" data-filter="minsu">民俗类</button>
+                    <button type="button" class="filter-tab" data-filter="history">其他</button>
+                </div>
+            </div>
+
+            <section class="featured-work fade-in-section slide-left" data-category="menshen" data-featured="1">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示步下鞭.jpg" alt="步下鞭锏 · 门神画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">门神画</span>
+                        <h2>步下鞭锏</h2>
+                        <p>《步下鞭锏》是开封朱仙镇木版年画中最具代表性的门神画之一。画中秦琼、尉迟恭两位门神威风凛凛，手持鞭锏兵器分立两侧，面部表情庄重威严，双目炯炯有神。此画采用传统套色印刷工艺，以红、黄、绿、紫等鲜艳色彩为主，对比强烈，富有浓郁的中原民间艺术风格<sup class="ref-cite">[5]</sup>。门神画是年画中历史最悠久、最具代表性的品类<sup class="ref-cite">[1][4]</sup>，每逢春节贴于大门之上，寓意驱邪避凶、保佑家宅平安。秦琼、尉迟恭作为武将门神，其形象源于唐宋以来民间信仰的演变与固化，承载着中原百姓对忠义勇武精神的崇敬<sup class="ref-cite">[4]</sup>。开封朱仙镇的门神画以其独特的艺术风格，被誉为"中国木版年画之鼻祖"<sup class="ref-cite">[1][2]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 清代</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="jixiang" data-featured="1">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示连生贵子.jpg" alt="连生贵子 · 吉祥画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：孔夫子旧书网《连生贵子 荣华富贵 传统手工木版年画》</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">吉祥画</span>
+                        <h2>连生贵子</h2>
+                        <p>《连生贵子》是开封朱仙镇木版年画中深受百姓喜爱的吉祥画作品。画面以莲花和童子为主要元素，"莲"与"连"谐音，寓意"连生贵子"。画中胖娃娃活泼可爱，或坐于莲花之上，或怀抱鲤鱼，构图饱满、色彩喜庆，充满了浓郁的民俗风情。吉祥画是年画中数量最多、题材最丰富的品类，涵盖了祈福、祝寿、婚嫁、生子等多种主题，表达了人们对美好生活的向往和追求。《连生贵子》采用传统的散点透视构图<sup class="ref-cite">[3]</sup>，线条圆润流畅，人物形象丰满生动；其色彩以朱红、藤黄为主调，辅以品绿、紫色点缀，呈现出对比鲜明、热烈而不失协调的中原年画色彩特征<sup class="ref-cite">[5]</sup>，是中原吉祥年画的典范之作。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-left" data-category="xiqu" data-featured="1">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示三娘教子.jpg" alt="三娘教子 · 戏曲画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：视觉中国（朱仙镇木版年画・三娘教子）</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">戏曲画</span>
+                        <h2>三娘教子</h2>
+                        <p>《三娘教子》取材于传统戏曲故事，讲述的是明代贤惠母亲三娘不辞辛劳、含辛茹苦抚养教育养子薛乙哥的感人故事。画面中三娘身着素衣，手持家法，面带慈母之情，幼童薛乙哥跪于地上，神情知错而悔。此画以细腻的笔触刻画人物情感，构图层次分明，人物关系清晰。戏曲画是开封朱仙镇木版年画的重要品类之一，题材广泛，涵盖了《三国演义》《水浒传》《西游记》等古典名著中的经典故事，以及豫剧、京剧等传统戏曲中的著名剧目<sup class="ref-cite">[3]</sup>。《三娘教子》以其深刻的教育意义和动人的艺术表现，成为戏曲年画中的经典之作，亦体现了年画在民间道德教化中的独特功能<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 清代</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="minsu" data-featured="1">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示十二生肖·马.jpg" alt="十二生肖·马 · 民俗画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于曹家老店</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">民俗画</span>
+                        <h2>十二生肖·马</h2>
+                        <p>《十二生肖·马》是朱仙镇木版年画生肖题材的代表作。十二生肖流转千年，是中华民族的民俗密码，马在中华文化中象征刚健雄壮、自强不息，昭示行稳致远、兴旺发达。朱仙镇木版年画作为国家级非遗，其生肖题材将传统雕版技艺与民俗文化深度融合，构图饱满、线条粗犷古朴、色彩鲜艳浓烈<sup class="ref-cite">[3]</sup>。万同老店第四代传人张连生之子张继中耗时三年创作"二十四生肖"系列年画，其女张一创作的"马年生肖"系列（如"马踏祥云"）线上热销，并借数字技术对马的视觉符号、色彩体系、叙事主题进行再创造，拓印效率显著提升<sup class="ref-cite">[14]</sup>。作品以梨木雕版、水印套色工艺印制，造型夸张生动，既保留朱仙镇年画的艺术风骨，又赋予生肖文化以时代新意，是非遗活态传承与创造性转化的典型个案。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 当代</span>
+                            <span><i class="fas fa-user"></i> 曹家老店传承</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section fade-zoom" data-category="history" data-featured="1">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示清明上河图.jpg" alt="清明上河图 · 历史画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于天成老店</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">历史画</span>
+                        <h2>清明上河图</h2>
+                        <p>《清明上河图》是以北宋画家张择端的传世名作为蓝本创作的木版年画作品。画中再现了北宋东京汴梁（今开封）清明时节的繁华市井景象：汴河之上舟楫往来，虹桥之下车水马龙，街肆之间店铺林立，行人如织。画面构图宏大，人物众多，细节丰富，生动展现了宋代都城的商业繁荣和市民生活。历史画是开封朱仙镇木版年画中不可或缺的品类，题材丰富，涵盖了《三国演义》《杨家将》《岳飞传》等历史故事，以及《清明上河图》这样的风俗长卷<sup class="ref-cite">[3]</sup>。此作品将名画与木版年画艺术相结合，既是对传统绘画的致敬，也是对木版年画艺术表现力的展示，体现了朱仙镇年画艺人在题材拓展与创新发展上的积极探索<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 近现代</span>
+                            <span><i class="fas fa-user"></i> 开封朱仙镇</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-left" data-category="jixiang">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示满载而归.jpg" alt="满载而归 · 吉祥画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">吉祥画</span>
+                        <h2>满载而归</h2>
+                        <p>《满载而归》取材于民间传说，画中描绘后周世宗柴荣早年推车卖伞之象，车上满载聚宝盆与金玉财帛，寓意"推车满载聚宝盆"，是朱仙镇木版年画中祈愿富裕兴旺的吉祥佳作。画面构图饱满，人物造型朴拙生动，色彩以红、黄暖调为主，烘托出喜庆富足的氛围<sup class="ref-cite">[5]</sup>，深受商户与农户喜爱，承载着中原百姓对丰衣足食、家业兴旺的美好祈愿。此类以历史人物为原型的吉祥题材，体现了年画艺术将世俗祈愿与历史叙事相融合的民间智慧<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="jixiang">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示麒麟送子.jpg" alt="麒麟送子 · 吉祥画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">吉祥画</span>
+                        <h2>麒麟送子</h2>
+                        <p>《麒麟送子》是朱仙镇木版年画中祈子纳福的经典题材。民间相传麒麟为仁兽，有"麒麟奔至，必有佳儿"之兆。画中童子骑于麒麟背上，手持莲花与桂圆，寓意"连生贵子""早生贵子"。作品线条圆润流畅，色彩明丽喜庆<sup class="ref-cite">[5]</sup>，常贴于新婚夫妇房中，表达对子嗣绵延、家庭美满的祈愿，是中原吉祥年画中流传最广的图样之一。其将祥瑞图腾与生育信仰相融合，集中体现了农耕社会对人口繁衍、家族延续的深切关注<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-left" data-category="jixiang">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示和合二仙.jpg" alt="和合二仙 · 吉祥画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">吉祥画</span>
+                        <h2>和合二仙</h2>
+                        <p>《和合二仙》取材于民间信仰中的寒山、拾得二仙，象征婚姻和睦、家庭和合。画中二仙一持荷花、一捧圆盒，"荷""盒"谐音"和合"，笑容可掬、憨态稚拙。此题材多用于婚嫁场合，寄托百年好合、和美圆满的美好祝愿。朱仙镇的和合二仙构图对称、色彩温润<sup class="ref-cite">[5]</sup>，将神仙人物世俗化、人情化，体现了年画艺术贴近百姓生活的质朴品格，亦反映出中原民间信仰与世俗生活相互交融的文化特征<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="xiqu">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示凤香兰.jpg" alt="凤香兰 · 戏曲画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">戏曲画</span>
+                        <h2>凤香兰</h2>
+                        <p>《凤香兰》出自清代小说《施公案》，描绘王玉凤、王氏小香、张桂兰三位女侠智勇双全、行侠仗义的故事，年画以三位女侠名字的末字连缀命名。画中人物或舞刀、或踢腿，英姿飒爽，构图紧凑、色彩鲜明<sup class="ref-cite">[5]</sup>，是朱仙镇木版年画戏曲故事题材中颇具代表性的女性群像作品<sup class="ref-cite">[3]</sup>。其与另一幅三女侠年画合为一对，合并名为《拿白翠云》，体现了年画艺人对小说戏曲题材的娴熟化用，也反映出清代以来通俗文学对年画题材的深刻影响<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 清代</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-left" data-category="menshen">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示赵公镇宅.jpg" alt="赵公镇宅 · 门神画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：搜狐网</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">门神画</span>
+                        <h2>赵公镇宅</h2>
+                        <p>《赵公镇宅》是朱仙镇木版年画中独具特色的门神画题材，以道教神祇赵公明（赵玄坛）为主角。画中赵公明头戴铁冠，手持钢鞭，黑面浓须，身跨黑虎，形象威猛刚直，身后常配"招财童子""利市仙官"侍奉左右。民间信仰中赵公明为武财神，亦兼具镇宅辟邪、护佑平安之神力，故"赵公镇宅"题材兼具门神与财神双重职能，深受中原百姓推崇<sup class="ref-cite">[4]</sup>。朱仙镇所刻赵公形象线条刚劲有力，色彩以黑、红、金为主调，对比强烈，营造出威严震慑的视觉效果，是研究中原门神画谱系与道教神祇图像融合的重要实物<sup class="ref-cite">[6]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="menshen">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示钟馗.jpg" alt="钟馗 · 门神画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">门神画</span>
+                        <h2>钟馗</h2>
+                        <p>《钟馗》是朱仙镇木版年画中历史悠久的捉鬼门神题材，相传始于唐代。据北宋沈括《梦溪笔谈》载，唐明皇梦钟馗破帽蓝袍、捉鬼啖之，遂命吴道子画其像，钟馗门神由此风行天下<sup class="ref-cite">[7]</sup>。朱仙镇年画中的钟馗豹头环眼、铁面虬髯，手持利剑或笏板，形象威猛而不失诙谐，常配蝙蝠飞舞，寓意"福到眼前"。其线条粗犷有力，头大身小的夸张造型是朱仙镇年画的典型特征，色彩以朱砂红、墨黑为主，间以品绿点缀，营造出刚正辟邪的视觉张力<sup class="ref-cite">[1][5]</sup>。2006年朱仙镇木版年画列入国家级非遗名录后，《钟馗》作为经典代表作多次赴海外展出，成为中华门神文化的重要符号<sup class="ref-cite">[6]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 唐—明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-left" data-category="minsu">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示财神.jpg" alt="财神 · 民俗画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于曹家老店</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">民俗画</span>
+                        <h2>财神</h2>
+                        <p>《财神》是朱仙镇木版年画民俗题材中的经典品类，寄托了中原百姓对财富丰裕、家业兴旺的美好祈愿。画面中财神头戴乌纱、身穿蟒袍，手捧元宝或如意，慈眉善目、雍容华贵，左右常配"招财进宝""日进斗金"等吉语，旁立招财童子与利市仙官。此题材在农历腊月二十三祭灶后至正月初五"迎财神"期间张贴尤盛，是中原年俗文化的重要组成部分<sup class="ref-cite">[8]</sup>。朱仙镇曹家老店所传财神画稿，传承已逾百年，其雕版刀法古拙浑厚，色彩以橙红、藤黄营造富贵暖意，辅以靛蓝、品绿衬托人物轮廓，是研究中原商贸民俗与年画图像互动关系的珍贵遗存<sup class="ref-cite">[6]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 清末—民国</span>
+                            <span><i class="fas fa-user"></i> 曹家老店传承</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="history">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示奥运.jpg" alt="零八奥运会 · 历史画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于曹家老店</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">历史画</span>
+                        <h2>零八奥运会</h2>
+                        <p>《零八奥运会》是朱仙镇木版年画于2008年北京奥运会期间创作的当代历史题材作品，是非遗年画主动介入重大社会事件、实现创造性转化的典型范例。画面以传统年画构图融合现代奥运元素：中央绘北京奥运会徽"中国印·舞动的北京"与祥云火炬，四周配以朱仙镇传统的吉祥花卉、回纹边饰，人物造型融入运动员奔跑、击球等动感姿态，既保留了木版年画线条刚劲、色彩浓烈的艺术特质，又鲜明体现了"绿色奥运、科技奥运、人文奥运"的时代主题<sup class="ref-cite">[10]</sup>。曹家老店参与刻制此作，将千年雕版技艺与百年奥运梦想交汇，体现了当代非遗传承人与时代同频共振的文化自觉，是研究传统工艺现代转型的重要个案<sup class="ref-cite">[3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 2008年</span>
+                            <span><i class="fas fa-user"></i> 曹家老店创作</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-left" data-category="minsu">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示垂钓.jpg" alt="垂钓图 · 民俗画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于曹家老店</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">民俗画</span>
+                        <h2>垂钓图</h2>
+                        <p>《垂钓图》是朱仙镇木版年画中表现隐逸闲适生活的民俗画题材，画面常绘一老者坐于溪畔柳下垂钓，童子侍立其侧，远山含黛、水波澹澹，构图疏朗清雅，与门神画的浓烈饱满形成鲜明对比。此题材化用西周初年姜太公渭水垂钓、遇文王拜相的历史典故<sup class="ref-cite">[11]</sup>，既寄托了文人"宁在直中取、不向曲中求"的高洁志趣，又暗合民间对"时来运转、遇贵通达"的世俗祈愿，雅俗共赏。曹家老店所藏清末民初版《垂钓图》，雕线凝练简净，设色以浅赭、石绿为主，营造出恬淡悠远的意境，是朱仙镇年画中不多见的文人意趣与民俗意蕴交融之作<sup class="ref-cite">[5][6]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 清末—民国</span>
+                            <span><i class="fas fa-user"></i> 曹家老店传承</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section slide-right" data-category="history">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示长坂坡.jpg" alt="长坂坡 · 历史画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">历史画</span>
+                        <h2>长坂坡</h2>
+                        <p>《长坂坡》是朱仙镇木版年画中取材于《三国演义》的经典历史题材，描绘建安十三年（208年）刘备兵败长坂坡，赵云单骑救主、七进七出曹营的英雄事迹<sup class="ref-cite">[12]</sup>。画面中赵云白袍银甲、手握龙胆长枪，怀揣幼主阿斗，左冲右突、威风凛凛；背景旌旗猎猎、杀声震天，构图饱满、动势强烈。朱仙镇年画艺人以夸张的头身比例突出赵云面部的英勇气概，线条顿挫有力如铁线勾勒，色彩以朱红、群青营造古战场的悲壮氛围<sup class="ref-cite">[3][5]</sup>。此作不仅是木版年画艺术典范，亦承载着中国传统"忠孝节义"的伦理教化功能，是研究历史文学与民间图像传播关系的重要载体<sup class="ref-cite">[13]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-work fade-in-section fade-zoom" data-category="xiqu">
+                <div class="work-display">
+                    <div class="work-image-wrap">
+                        <div class="image-container">
+                            <img src="images/年画展示牛马王爷.jpg" alt="牛马王爷 · 戏曲画" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="work-info-panel">
+                        <span class="work-category-tag">戏曲画</span>
+                        <h2>牛马王爷</h2>
+                        <p>《牛马王爷》是朱仙镇木版年画中别具一格的戏曲故事题材，源自民间社火戏与傩戏中的"牛马王"祭祀戏。牛马王爷本为古代农业社会中保护耕牛、驮马的行业神祇，在中原农耕文明中地位尊崇<sup class="ref-cite">[9]</sup>。年画中牛王爷与马王爷并坐或并立，牛王爷多为青面牛角、手持牧鞭，马王爷常作三眼赤面、手执钢刀，形象夸张诡谲、富有原始宗教意味。其戏曲表演形式多出现于农历六月廿三日"马王节"与春秋社祭之中，唱词多为祈愿六畜兴旺、耕牛康健<sup class="ref-cite">[8]</sup>。朱仙镇所刻《牛马王爷》保留了宋元以来傩戏面具的造型遗风，设色以朱砂、石青、藤黄对比鲜明，是研究中原傩文化、戏曲起源与年画图像渊源关系的珍贵标本<sup class="ref-cite">[1][3]</sup>。</p>
+                        <div class="work-meta">
+                            <span><i class="fas fa-calendar"></i> 明清</span>
+                            <span><i class="fas fa-user"></i> 朱仙镇传统</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+    </div>
+
+    <section class="references-section fade-in-section">
+        <div class="ref-title"><i class="fas fa-book-bookmark"></i> 参考文献与出处</div>
+        <p class="ref-subtitle">本页内容主要参考以下权威学术资源与官方资料，引用以正文上标 [n] 标注</p>
+        <ol class="ref-list">
+            <li>中国非物质文化遗产网. 朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心. <a href="https://www.ihchina.cn/project_details/13906.html" target="_blank" rel="noopener">https://www.ihchina.cn/project_details/13906.html</a></li>
+            <li>河南省非物质文化遗产保护中心. 豫见传统之美——朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心.</li>
+            <li>张奎. 朱仙镇木版年画创新发展路径探析[J]. 郑州轻工业学院学报(社会科学版), 2016, 17(6): 92-99.</li>
+            <li>徐碧波. 论中国传统年画中门神形象的形成与发展[J]. 民族论坛, 2007(9): 19-21.</li>
+            <li>孙晓燕. 朱仙镇年画的色彩风格特征及其形成原因[J]. 艺术与设计(理论版), 2008(3X): 194-196.</li>
+            <li>开封市祥符区文化广电和旅游局. 朱仙镇木版年画代表性传承人口述档案[Z]. 2023.</li>
+            <li>沈括. 梦溪笔谈·卷二十一·异事[M]. 中华书局, 2015.</li>
+            <li>萧放. 荆楚岁时记研究——兼论传统中国民众生活中的时间观[M]. 北京师范大学出版社, 2000.</li>
+            <li>李乔. 中国行业神崇拜[M]. 中国华侨出版社, 1990.</li>
+            <li>北京2008年第29届奥运会官方网站. 人文奥运与中华传统文化[EB/OL]. 国际奥委会, 2008.</li>
+            <li>司马迁. 史记·卷三十二·齐太公世家第二[M]. 中华书局, 2013.</li>
+            <li>陈寿撰, 裴松之注. 三国志·蜀书·关张马黄赵传第六[M]. 中华书局, 2006.</li>
+            <li>鲁迅. 中国小说史略·第十四篇·元明传来之讲史(上)[M]. 人民文学出版社, 1973.</li>
+            <li>中国新闻网. （新春见闻）三代艺人接力创新 马年生肖年画热销[EB/OL]. 王宇, 2026-02-10. <a href="https://www.chinanews.com.cn/sh/2026/02-10/10569672.shtml" target="_blank" rel="noopener">https://www.chinanews.com.cn/sh/2026/02-10/10569672.shtml</a></li>
+        </ol>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="booking.html">线上预约</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=3"></script>
+    <script src="script.js"></script>
+    <script>
+    /* 题材分类筛选（年画展示页） */
+    (function(){
+        var tabs = document.querySelectorAll('.works-filter .filter-tab');
+        var works = document.querySelectorAll('.featured-work');
+        if (!tabs.length) return;
+        function applyFilter(f){
+            works.forEach(function(w){
+                var show;
+                if (f === 'featured') {
+                    show = (w.dataset.featured === '1');
+                } else {
+                    show = (w.dataset.category === f);
+                }
+                w.style.display = show ? '' : 'none';
+                if (show) {
+                    w.classList.remove('visible');
+                    requestAnimationFrame(function(){ w.classList.add('visible'); });
+                }
+            });
+        }
+        tabs.forEach(function(tab){
+            tab.addEventListener('click', function(){
+                tabs.forEach(function(t){ t.classList.remove('active'); });
+                tab.classList.add('active');
+                applyFilter(tab.dataset.filter);
+            });
+        });
+        /* 页面加载默认显示"精选"分类 */
+        var activeTab = document.querySelector('.works-filter .filter-tab.active') || tabs[0];
+        applyFilter(activeTab.dataset.filter);
+    })();
+    </script>
+    <script>
+    (function(){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    })();
+    </script>
+</body>
+</html>

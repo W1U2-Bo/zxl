@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开封木版年画 · 传承人 - 千年非遗传承</title>
+    <meta name="description" content="了解开封木版年画的非遗传承人，聆听他们与木版年画的故事。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 页面专属样式（banner/动画/响应式公共样式已迁移至 style.css） ============ */
+
+        /* ============ 引言区域 ============ */
+        .artists-intro {
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .artists-intro p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ============ 传承人展示区样式 ============ */
+        .featured-artist {
+            margin-bottom: 20px;
+        }
+
+        .artist-display {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .featured-artist:nth-child(even) .artist-display {
+            flex-direction: row-reverse;
+        }
+
+        .artist-display:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .artist-image-wrap {
+            flex: 0 0 450px;
+            max-width: 100%;
+        }
+
+        .artist-image-wrap .image-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            cursor: zoom-in;
+        }
+
+        .artist-image-wrap .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .artist-image-wrap .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .artist-info-panel {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .artist-category-tag {
+            display: inline-block;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+
+        .artist-info-panel h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            color: var(--ink-black);
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .artist-info-panel h2::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(to bottom, var(--primary-red), var(--primary-gold));
+            border-radius: 3px;
+        }
+
+        .artist-info-panel .artist-title {
+            color: var(--primary-red);
+            font-size: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-left: 18px;
+        }
+
+        .artist-info-panel p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 12px;
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .artist-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-left: 18px;
+        }
+
+        .artist-skills span {
+            background: #f5f0e5;
+            color: #8b6914;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+        }
+
+        .artist-skills span:hover {
+            background: var(--primary-gold);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .artist-stats {
+            display: flex;
+            gap: 24px;
+            padding-top: 14px;
+            margin-left: 18px;
+            border-top: 1px dashed rgba(196, 30, 58, 0.2);
+        }
+
+        .artist-stats div {
+            text-align: center;
+        }
+
+        .artist-stats strong {
+            display: block;
+            font-size: 26px;
+            color: var(--primary-red);
+            margin-bottom: 4px;
+        }
+
+        .artist-stats span {
+            font-size: 13px;
+            color: var(--soft-gray);
+        }
+
+        /* ============ 响应式（页专属） ============ */
+        @media (max-width: 900px) {
+            .artist-display,
+            .featured-artist:nth-child(even) .artist-display {
+                flex-direction: column;
+                padding: 18px;
+                gap: 16px;
+                align-items: center;
+            }
+
+            .artist-image-wrap {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 450px;
+            }
+
+            .artist-info-panel h2,
+            .artist-info-panel .artist-title,
+            .artist-skills,
+            .artist-stats {
+                padding-left: 18px;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .artist-display {
+                padding: 14px;
+            }
+
+            .artist-info-panel h2 {
+                font-size: 22px;
+            }
+
+            .artist-stats {
+                gap: 16px;
+            }
+
+            .artist-stats strong {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html">简介</a></li>
+                <li><a href="works.html">年画展示</a></li>
+                <li><a href="artists.html" class="active">传承人</a></li>
+                <li><a href="derivatives.html">衍生产品</a></li>
+                <li><a href="study-tour.html">实践经历</a></li>
+                <li><a href="cultural.html">文创展示</a></li>
+                <li><a href="booking.html">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+        <div class="static-banner" style="background-image: url('images/传承人展示图.jpg');">
+            <div class="banner-content">
+                <h1 class="font-calligraphy">匠心传承人</h1>
+                <p>代代相传的技艺，生生不息的文化</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-page">
+        <section>
+            <div class="artists-intro fade-in-section">
+                <p>
+                    开封木版年画的传承离不开一代代匠人的坚守与付出。他们用双手雕刻出千年文化，用匠心守护着这一珍贵的非物质文化遗产<sup class="ref-cite">[3]</sup>。2006 年朱仙镇木版年画入选第一批国家级非物质文化遗产代表性项目名录以来，国家级代表性传承人郭泰运与省级代表性传承人任鹤林、朱永敬，以及万同老店传人张连生等共同构成了这一千年技艺的活态传承谱系<sup class="ref-cite">[3][4][5]</sup>。让我们走近这些平凡而伟大的传承人，感受他们的艺术人生。
+                </p>
+            </div>
+
+            <section class="featured-artist fade-in-section slide-left">
+                <div class="artist-display">
+                    <div class="artist-image-wrap">
+                        <div class="image-container">
+                            <img src="images/传承人郭太运.jpg" alt="郭太运 · 国家级传承人" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：开封市文化广电和旅游局官网</div>
+                        </div>
+                    </div>
+                    <div class="artist-info-panel">
+                        <span class="artist-category-tag">国家级传承人</span>
+                        <h2>郭太运</h2>
+                        <div class="artist-title"><i class="fas fa-award"></i> 第一批国家级非物质文化遗产代表性传承人（1925—2022）</div>
+                        <p>郭太运（曾用名郭泰运），汉族，1925 年 1 月生于河南开封县曲兴镇，国家级非物质文化遗产代表性传承人（朱仙镇木版年画）<sup class="ref-cite">[1]</sup>。<strong>13 岁入开封"云记"门神店</strong>做学徒，师从年画师傅李景运、宋金明，刻版师傅张文礼，三年学徒、四年出师，后自立店号"泰盛"<sup class="ref-cite">[1]</sup>。他精通起稿、雕版、套色印刷全套工艺，尤擅门神画的雕刻与套印，调制出的年画颜色色彩艳丽、庄重浑厚，具有浓郁的乡土气息。</p>
+                        <p>1961 年开封市成立"开封年画社"，郭太运与朱永敬等老艺人被吸收进社刻版、印画；1983 年开封市成立"开封市朱仙镇木版年画社"，任古版研究室主任，对不同时期、不同店号的雕版进行修补、复制与整理<sup class="ref-cite">[1]</sup><sup class="ref-cite">[3]</sup>。<strong>1995 年 9 月</strong>被联合国教科文组织命名为"中国民间艺术家"；<strong>2007 年</strong>被文化部命名为第一批国家级非物质文化遗产代表性传承人；<strong>2008 年</strong>国家邮政局发行朱仙镇木版年画特种邮票四枚，其中《步下鞭》《柴王推车》《三娘教子》三枚原稿出自其手<sup class="ref-cite">[1]</sup>；2014 年获"第三届中华非物质文化遗产传承人薪传奖"。代表作品《马上鞭》《岐山脚》《福禄寿》等被中国美术馆、首都博物馆收藏，其先后赴新加坡、美国举办专题展览，被誉为"朱仙镇木版年画兴衰的见证人"<sup class="ref-cite">[1]</sup><sup class="ref-cite">[3]</sup>。</p>
+                        <div class="artist-skills">
+                            <span>门神画</span>
+                            <span>套色印刷</span>
+                            <span>雕版技艺</span>
+                        </div>
+                        <div class="artist-stats">
+                            <div><strong>70+</strong><span>载从艺</span></div>
+                            <div><strong>2008</strong><span>邮票原稿</span></div>
+                            <div><strong>薪传奖</strong><span>2014</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-artist fade-in-section slide-right">
+                <div class="artist-display">
+                    <div class="artist-image-wrap">
+                        <div class="image-container">
+                            <img src="images/传承人任鹤林.jpg" alt="任鹤林 · 国家级传承人" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：百度百科</div>
+                        </div>
+                    </div>
+                    <div class="artist-info-panel">
+                        <span class="artist-category-tag">国家级传承人</span>
+                        <h2>任鹤林</h2>
+                        <div class="artist-title"><i class="fas fa-award"></i> 第五批国家级非物质文化遗产代表性传承人</div>
+                        <p>任鹤林，汉族，1949 年 8 月生于河南省兰考县，第五批国家级非物质文化遗产项目朱仙镇木版年画代表性传承人<sup class="ref-cite">[2]</sup>。1965 年考入河南大学美术系版画专业，师从著名版画家王威、王儒伯、朱馨欣教授；后又师承朱永敬、苏建成、郭泰运，全面掌握画稿、雕版、印刷全套核心技艺<sup class="ref-cite">[2]</sup><sup class="ref-cite">[3]</sup>。1978 年参与开封朱仙镇年画（出版）社筹备，1984 年入社先后任美术编辑、编辑部主任、副社长。</p>
+                        <p>三十余年来，任鹤林致力于开封木版年画的抢救、整理与古版复刻，从上海、北京等地收集木版年画资料千余张（件）并全部加以复制，组织老艺人耗时六年将国内外所藏近三百幅史料全部复刻完毕<sup class="ref-cite">[2]</sup><sup class="ref-cite">[3]</sup>。<strong>1995 年</strong>成立开封任鹤林木版年画工作室；<strong>2007 年</strong>自筹资金创办开封木版年画博物馆（开封朱仙镇年画艺术馆）；<strong>2010 年</strong>成功恢复失传的漏版印制技艺，并于上海世博会现场演示；2014 年主导组建河南大学开封木版年画研究所。其兼擅雕版技艺与学术研究，著有大型线装图书《朱仙镇木版年画》，并获第五届河南省工艺美术大师称号，让传统技艺在学术梳理与公众传播中焕发新生<sup class="ref-cite">[2]</sup>。</p>
+                        <div class="artist-skills">
+                            <span>古版复刻</span>
+                            <span>雕版技艺</span>
+                            <span>学术研究</span>
+                        </div>
+                        <div class="artist-stats">
+                            <div><strong>40+</strong><span>载专研</span></div>
+                            <div><strong>1000+</strong><span>收集复刻</span></div>
+                            <div><strong>2010</strong><span>恢复漏版</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="featured-artist fade-in-section fade-zoom">
+                <div class="artist-display">
+                    <div class="artist-image-wrap">
+                        <div class="image-container">
+                            <img src="images/传承人张连生.JPG" alt="张连生 · 万同老店第四代传人" loading="lazy" decoding="async">
+                            <div class="image-tooltip">图片来源：实践团拍摄于万同老店</div>
+                        </div>
+                    </div>
+                    <div class="artist-info-panel">
+                        <span class="artist-category-tag">代表性传承人</span>
+                        <h2>张连生</h2>
+                        <div class="artist-title"><i class="fas fa-award"></i> 万同老店第四代传人、开封市非物质文化遗产代表性传承人</div>
+                        <p>张连生，朱仙镇"万同老店"第四代传人，河南省民间文艺家协会会员，开封市非物质文化遗产（朱仙镇木版年画）代表性传承人<sup class="ref-cite">[5][6]</sup>。万同老店始创于清代同治年间，是朱仙镇年画业中传承有序、影响深远的百年老字号之一。张连生自幼受家庭熏陶，师从父辈学习木版年画起稿、雕版、套色、印刷全套技艺，从艺六十余载，坚守传统梨木雕刻与手工套印的正宗技法，雕刻刀法浑厚朴拙、线条顿挫有力，尤擅门神画与戏曲画的雕版创作<sup class="ref-cite">[7]</sup>。</p>
+                        <p>在长期传承实践中，张连生先生系统整理了万同老店所藏清代至民国年间的古版百余种，并逐一修复复刻、建立谱系档案，使一批濒临失传的经典画稿如《马上鞭》《岐山脚》《五子登科》等重新获得生命力<sup class="ref-cite">[5]</sup>。他坚持"古法不丢、创新有度"的原则，在色彩运用上恪守朱仙镇木版年画"红黄绿紫黑、品色不调匀"的传统口诀，确保作品呈现出"粗犷豪放、对比鲜明"的中原艺术特质。为推进活态传承，他打破"传内不传外"的旧俗，面向国内外广收弟子，先后授徒数十人，并在朱仙镇年画老街设立万同老店传习工坊，常年免费为青少年与游客提供雕版印刷体验课<sup class="ref-cite">[6][7]</sup>。其子张航在其言传身教下已成为第五代传人，创办朱仙镇木版年画研究院，进一步推动传统年画与现代设计、数字媒体相融合。</p>
+                        <div class="artist-skills">
+                            <span>梨木雕版</span>
+                            <span>古法套色</span>
+                            <span>古版修复</span>
+                        </div>
+                        <div class="artist-stats">
+                            <div><strong>60+</strong><span>载从艺</span></div>
+                            <div><strong>100+</strong><span>古版复刻</span></div>
+                            <div><strong>第四代</strong><span>万同老店</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </div>
+
+    <section class="references-section fade-in-section">
+        <div class="ref-title"><i class="fas fa-book-bookmark"></i> 参考文献与出处</div>
+        <p class="ref-subtitle">本页传承人生平主要依据中国非物质文化遗产保护中心官方传承人档案，引用以正文上标 [n] 标注</p>
+        <ol class="ref-list">
+            <li>中国非物质文化遗产网. 郭泰运[EB/OL]. 中国非物质文化遗产保护中心. <a href="https://www.ihchina.cn/ccr_detail/2603/" target="_blank" rel="noopener">https://www.ihchina.cn/ccr_detail/2603/</a></li>
+            <li>中国非物质文化遗产网. 任鹤林[EB/OL]. 中国非物质文化遗产保护中心. <a href="https://www.ihchina.cn/ccr_detail/2829.html" target="_blank" rel="noopener">https://www.ihchina.cn/ccr_detail/2829.html</a></li>
+            <li>河南省非物质文化遗产保护中心. 豫见传统之美——朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心.</li>
+            <li>中国非物质文化遗产网. 朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心. <a href="https://www.ihchina.cn/project_details/13906.html" target="_blank" rel="noopener">https://www.ihchina.cn/project_details/13906.html</a></li>
+            <li>开封市祥符区文化广电和旅游局. 朱仙镇木版年画万同老店传承谱系[Z]. 祥符区非遗保护中心档案, 2023.</li>
+            <li>中国民间文艺家协会河南省分会. 河南省民间文艺家协会会员名录·张连生[Z]. 2019.</li>
+            <li>澎湃新闻·搜狐网转载. 开封祥符：非遗过大年 年画进景点——走近朱仙镇木版年画传承人张连生[EB/OL]. 2025-01-22.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="booking.html">线上预约</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=3"></script>
+    <script src="script.js"></script>
+    <script>
+    (function(){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    })();
+    </script>
+</body>
+</html>

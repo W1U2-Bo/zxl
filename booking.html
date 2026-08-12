@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开封木版年画 - 线上预约</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 顶部展示图样式（banner 公共样式已迁移至 style.css） ============ */
+
+        /* ============ 预约跳转引导区 ============ */
+        .booking-hero {
+            text-align: center;
+            padding: 32px 20px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .booking-hero h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: clamp(28px, 4vw, 40px);
+            color: #c41e3a;
+            margin-bottom: 12px;
+            letter-spacing: 4px;
+        }
+
+        .booking-hero p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        /* 跳转引导卡片 */
+        .booking-redirect-card {
+            max-width: 720px;
+            margin: 0 auto 48px;
+            background: #fff;
+            padding: 48px 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking-redirect-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-red), var(--primary-gold));
+        }
+
+        /* 顶部大图标 */
+        .redirect-icon {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #fdf5e6 0%, #f5ebd6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            color: var(--primary-red);
+            border: 3px solid var(--primary-gold);
+            box-shadow: 0 6px 20px rgba(196, 30, 58, 0.15);
+        }
+
+        /* 引导标题 */
+        .redirect-title {
+            font-size: 26px;
+            color: var(--ink-black);
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* 引导说明文字 */
+        .redirect-notice {
+            background: rgba(196, 30, 58, 0.06);
+            border-left: 4px solid var(--primary-red);
+            padding: 14px 20px;
+            border-radius: 8px;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .redirect-notice p {
+            font-size: 16px;
+            color: var(--primary-red);
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .redirect-notice p i {
+            margin-right: 8px;
+        }
+
+        .redirect-desc {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 28px;
+            text-align: left;
+        }
+
+        .redirect-desc strong {
+            color: var(--ink-black);
+        }
+
+        /* 醒目跳转按钮 */
+        .redirect-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px 48px;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(196, 30, 58, 0.35);
+            letter-spacing: 2px;
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .redirect-btn i {
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .redirect-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(196, 30, 58, 0.45);
+        }
+
+        .redirect-btn:hover i {
+            transform: translateX(4px);
+        }
+
+        /* 预约流程步骤 */
+        .redirect-steps {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+
+        .redirect-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fdf5e6;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid #e8d5b7;
+        }
+
+        .redirect-step .step-num {
+            width: 28px;
+            height: 28px;
+            background: var(--primary-red);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .redirect-step .step-text {
+            font-size: 14px;
+            color: var(--ink-black);
+            font-weight: 500;
+        }
+
+        .redirect-step .step-arrow {
+            color: var(--primary-gold);
+            font-size: 16px;
+            margin-left: 4px;
+        }
+
+        /* ============ 响应式 ============ */
+        @media (max-width: 768px) {
+            .booking-redirect-card {
+                padding: 32px 20px;
+                margin: 0 15px 40px;
+            }
+
+            .booking-hero {
+                padding: 24px 20px 16px;
+            }
+
+            .redirect-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 36px;
+            }
+
+            .redirect-title {
+                font-size: 22px;
+            }
+
+            .redirect-notice p {
+                font-size: 14px;
+            }
+
+            .redirect-btn {
+                font-size: 17px;
+                padding: 16px 36px;
+            }
+
+            .redirect-steps {
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .redirect-step .step-arrow {
+                transform: rotate(90deg);
+                margin: -4px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html">简介</a></li>
+                <li><a href="works.html">年画展示</a></li>
+                <li><a href="artists.html">传承人</a></li>
+                <li><a href="derivatives.html">衍生产品</a></li>
+                <li><a href="study-tour.html">实践经历</a></li>
+                <li><a href="cultural.html">文创展示</a></li>
+                <li><a href="booking.html" class="active">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+        <div class="static-banner" style="background-image: url('images/年画展示步下鞭.jpg');">
+            <div class="banner-content">
+                <h1 class="font-calligraphy">线上预约</h1>
+                <p>提前预约，体验非遗木版年画制作</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="detail-page" style="padding-top: 0;">
+        <div class="booking-hero">
+            <h1 class="font-calligraphy">预约体验木版年画制作</h1>
+            <p>欢迎预约开封木版年画体验活动，与非遗传承人面对面学习，亲手制作属于你的木版年画作品。</p>
+        </div>
+
+        <div class="booking-redirect-card">
+            <div class="redirect-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <h2 class="redirect-title">在线预约已迁移至共享文档</h2>
+
+            <div class="redirect-notice">
+                <p><i class="fas fa-info-circle"></i>无需在此页面填写信息，请点击下方按钮进入共享文档进行预约</p>
+            </div>
+
+            <div class="redirect-desc">
+                <p>为提供更高效的预约体验，我们已将预约表单迁移至 <strong>WPS 共享文档</strong>。您可以通过下方按钮直接跳转至共享文档页面，在线填写并提交您的预约信息。</p>
+                <p>预约时段为 <strong>09:00 - 11:00</strong> 或 <strong>15:00 - 17:00</strong>，请在文档中选择合适的日期与时间。</p>
+            </div>
+
+            <a href="https://www.kdocs.cn/l/cqkX035tziOo" target="_blank" rel="noopener noreferrer" class="redirect-btn">
+                <i class="fas fa-external-link-alt"></i>
+                进入共享文档预约
+            </a>
+
+            <div class="redirect-steps">
+                <div class="redirect-step">
+                    <span class="step-num">1</span>
+                    <span class="step-text">点击上方按钮</span>
+                    <i class="fas fa-chevron-right step-arrow"></i>
+                </div>
+                <div class="redirect-step">
+                    <span class="step-num">2</span>
+                    <span class="step-text">进入共享文档</span>
+                    <i class="fas fa-chevron-right step-arrow"></i>
+                </div>
+                <div class="redirect-step">
+                    <span class="step-num">3</span>
+                    <span class="step-text">填写预约信息</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=3"></script>
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        if (navToggle) {
+            navToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('open');
+            });
+        }
+    </script>
+</body>
+</html>

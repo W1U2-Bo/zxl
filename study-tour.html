@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开封木版年画 · 实践经历 - 千年非遗传承</title>
+    <meta name="description" content="跟随研学团队的脚步，体验木版年画的制作过程，见证非遗文化走进校园的实践活动。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.cn/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ============ 页面专属样式（banner/动画/响应式公共样式已迁移至 style.css） ============ */
+
+        /* ============ 实践经历展示视频（与首页模拟体验一致） ============ */
+        .study-video-banner {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .study-video-banner .study-video-poster {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            display: block;
+        }
+
+        /* 让遮罩与文字盖在视频之上 */
+        .study-video-banner::before {
+            z-index: 1;
+        }
+
+        .study-video-banner .banner-content {
+            z-index: 3;
+        }
+
+        .feature-video-play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(196, 30, 58, 0.92);
+            color: #fff;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 22px rgba(196, 30, 58, 0.55), 0 0 0 8px rgba(255,255,255,0.5);
+            transition: transform 0.25s ease, background 0.25s ease;
+            z-index: 4;
+        }
+
+        .feature-video-play:hover {
+            background: #c41e3a;
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+
+        .feature-video-play i {
+            margin-left: 3px;
+        }
+
+        /* ============ 视频 Lightbox ============ */
+        .video-lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .video-lightbox.open {
+            display: flex;
+        }
+
+        .video-lightbox-inner {
+            position: relative;
+            width: min(96vw, 1280px);
+            max-width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 72px rgba(0,0,0,0.6);
+            background: #000;
+        }
+
+        .video-lightbox-inner video {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 82vh;
+            background: #000;
+        }
+
+        .video-lightbox-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: background 0.2s ease;
+        }
+
+        .video-lightbox-close:hover {
+            background: rgba(255,255,255,0.28);
+        }
+
+        @media (max-width: 600px) {
+            .feature-video-play {
+                width: 54px;
+                height: 54px;
+                font-size: 18px;
+                box-shadow: 0 4px 14px rgba(196, 30, 58, 0.5), 0 0 0 6px rgba(255,255,255,0.45);
+            }
+            .video-lightbox {
+                padding: 20px 12px;
+            }
+        }
+
+        /* ============ 引言区域 ============ */
+        .study-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 16px;
+            padding: 0 20px;
+        }
+
+        .study-intro p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* ============ 研学步骤卡片 ============ */
+        .study-steps {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .study-step-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 16px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .study-step-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .study-step-card.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .step-number {
+            position: relative;
+            flex: 0 0 450px;
+            max-width: 100%;
+        }
+
+        .step-number > span {
+            position: absolute;
+            top: -12px;
+            left: -8px;
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--primary-gold);
+            opacity: 0.25;
+            font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+            z-index: 1;
+            line-height: 1;
+        }
+
+        .step-img {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-img .image-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            cursor: zoom-in;
+        }
+
+        .step-img .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .step-img .image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .step-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(196, 30, 58, 0.3);
+        }
+
+        .step-info h3 {
+            font-size: 26px;
+            color: var(--ink-black);
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .step-info h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 26px;
+            background: linear-gradient(to bottom, var(--primary-red), var(--primary-gold));
+            border-radius: 3px;
+        }
+
+        .step-info p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 12px;
+            font-size: 14px;
+            text-align: justify;
+        }
+
+        .step-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(196, 30, 58, 0.2);
+        }
+
+        .step-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--soft-gray);
+            font-size: 14px;
+        }
+
+        .step-meta i {
+            color: var(--primary-red);
+        }
+
+        /* ============ CTA 区域 ============ */
+        .study-cta {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--primary-red-dark) 100%);
+            color: #fff;
+            padding: 40px 24px;
+            border-radius: 16px;
+            margin-top: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .study-cta h3 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .study-cta p {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 18px;
+        }
+
+        .study-cta .btn-primary {
+            display: inline-block;
+            background: #fff;
+            color: var(--primary-red);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .study-cta .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .study-cta .btn-primary i {
+            margin-right: 8px;
+        }
+
+        /* ============ 响应式（页专属） ============ */
+        @media (max-width: 900px) {
+            .study-step-card,
+            .study-step-card.reverse {
+                flex-direction: column;
+                padding: 18px;
+                gap: 16px;
+            }
+
+            .step-number {
+                flex: 0 0 auto;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .study-step-card {
+                padding: 14px;
+            }
+
+            .step-info h3 {
+                font-size: 22px;
+            }
+
+            .study-cta {
+                padding: 40px 20px;
+            }
+
+            .study-cta h3 {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo font-calligraphy">开封木版年画</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="introduction.html">简介</a></li>
+                <li><a href="works.html">年画展示</a></li>
+                <li><a href="artists.html">传承人</a></li>
+                <li><a href="derivatives.html">衍生产品</a></li>
+                <li><a href="study-tour.html" class="active">实践经历</a></li>
+                <li><a href="cultural.html">文创展示</a></li>
+                <li><a href="booking.html">线上预约</a></li>
+                <li><a href="simulation.html">模拟体验</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <section class="banner-wrapper">
+        <div class="static-banner study-video-banner" id="studyTourVideoWrap">
+            <video src="images/实践经历.mp4" class="study-video-poster" muted loop playsinline preload="metadata"></video>
+            <button type="button" class="feature-video-play" aria-label="点击播放·观看实践团的实践经历">
+                <i class="fas fa-play"></i>
+            </button>
+            <div class="banner-content">
+                <h1 class="font-calligraphy">研学实践</h1>
+                <p>走进非遗，匠心传承</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-page">
+        <section>
+            <div class="study-intro fade-in-section">
+                <p>为深入学习和传承开封木版年画这一珍贵的国家级非物质文化遗产，我们组织了一系列研学实践活动。从理论学习到技艺实践，从实地调研到创作实践，学员们全方位体验木版年画的魅力<sup class="ref-cite">[2]</sup>。研学活动以"非遗进校园"为路径，秉持"知行合一"的教育理念，将课堂讲授与田野调查、动手实践有机结合，推动朱仙镇木版年画从静态保护走向活态传承<sup class="ref-cite">[4]</sup>，使青年学子在身体力行中体认中华优秀传统文化的精神内核与当代价值。</p>
+            </div>
+
+            <div class="study-steps">
+                <div class="study-step-card fade-in-section slide-left">
+                    <div class="step-number">
+                        <span>01</span>
+                        <div class="step-img">
+                            <div class="image-container">
+                                <img src="images/实践经历启动.jpg" alt="研学启动 · 开营仪式" loading="lazy" decoding="async">
+                                <div class="image-tooltip">图片来源：实践团拍摄于开封朱仙镇</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-badge">研学启动</div>
+                        <h3>活动启动 · 扬帆起航</h3>
+                        <p>研学活动在开封木版年画传承基地正式启动，由非遗传承人主持开营仪式，介绍活动背景、目的和意义，规划研学路线与学习内容。开营仪式既是研学行程的起点，也是"教育传承"理念的实践落点——通过传承人现身说法，使学员初步建立对朱仙镇木版年画作为国家级非物质文化遗产的认同感与使命感，为后续知行合一的深度学习奠定基础<sup class="ref-cite">[2]</sup>。</p>
+                        <div class="step-meta">
+                            <span><i class="fas fa-calendar"></i> 2025年7月15日</span>
+                            <span><i class="fas fa-map-marker"></i> 开封朱仙镇</span>
+                            <span><i class="fas fa-users"></i> 30名学员</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-step-card reverse fade-in-section slide-right">
+                    <div class="step-number">
+                        <span>02</span>
+                        <div class="step-img">
+                            <div class="image-container">
+                                <img src="images/实践经历理论.JPG" alt="理论学习 · 专家授课" loading="lazy" decoding="async">
+                                <div class="image-tooltip">图片来源：实践团拍摄于万同新店</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-badge">理论学习</div>
+                        <h3>理论学习 · 文化积淀</h3>
+                        <p>邀请木版年画专家进行系统授课，内容涵盖木版年画的历史渊源、艺术特点、制作工艺、文化内涵等<sup class="ref-cite">[1]</sup><sup class="ref-cite">[2]</sup>，让学员全面了解这门古老的艺术。理论学习注重建构学员对朱仙镇木版年画作为宋金以来中原民俗文化载体的整体认知，梳理其构图饱满、线条刚劲、色彩浓烈的视觉语言体系，理解其背后所承载的民俗信仰与审美传统，从而为技艺实践提供必要的学理支撑。</p>
+                        <div class="step-meta">
+                            <span><i class="fas fa-book"></i> 4场专题讲座</span>
+                            <span><i class="fas fa-user-tie"></i> 3位专家授课</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-step-card fade-in-section slide-left">
+                    <div class="step-number">
+                        <span>03</span>
+                        <div class="step-img">
+                            <div class="image-container">
+                                <img src="images/实践经历技艺.JPG" alt="技艺实践 · 匠心体验" loading="lazy" decoding="async">
+                                <div class="image-tooltip">图片来源：实践团拍摄于万同老店</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-badge">技艺实践</div>
+                        <h3>技艺实践 · 匠心体验</h3>
+                        <p>跟随非遗传承人亲手体验木版年画的全套制作流程：刻版、调墨、套色、印刷<sup class="ref-cite">[1]</sup>。每一道工序都凝聚着千年技艺的传承，学员们感受深刻。技艺实践体现了"生产性保护"的核心理念——非遗的生命力不仅在于原物的保存，更在于技艺在动手实践中的代际传递；学员在身体参与中真切感知"口传心授"的传统师徒模式，使非物质文化遗产在动态实践中得以延续。</p>
+                        <div class="step-meta">
+                            <span><i class="fas fa-tools"></i> 5项技艺体验</span>
+                            <span><i class="fas fa-hourglass-half"></i> 8小时实操</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-step-card reverse fade-in-section slide-right">
+                    <div class="step-number">
+                        <span>04</span>
+                        <div class="step-img">
+                            <div class="image-container">
+                                <img src="images/实践经历调研.jpg" alt="实地调研 · 深度探访" loading="lazy" decoding="async">
+                                <div class="image-tooltip">图片来源：实践团拍摄于开封朱仙镇菜市场</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-badge">实地调研</div>
+                        <h3>实地调研 · 深度探访</h3>
+                        <p>走访朱仙镇年画作坊、开封民俗博物馆、非遗传承基地<sup class="ref-cite">[2]</sup>，与传承人面对面交流，深入了解木版年画的生产现状和传承情况。田野调查作为研学实践的关键环节，使学员得以跳出书本，在真实的生产场景中观察木版年画从原料到成品的完整生态链，记录传承人面临的市场化、老龄化等现实困境，为后续思考非遗创新发展的可行路径积累一手资料。</p>
+                        <div class="step-meta">
+                            <span><i class="fas fa-map"></i> 5个调研地点</span>
+                            <span><i class="fas fa-comments"></i> 10位传承人交流</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-step-card fade-in-section slide-left">
+                    <div class="step-number">
+                        <span>05</span>
+                        <div class="step-img">
+                            <div class="image-container">
+                                <img src="images/实践经历创作.JPG" alt="创作实践 · 作品完成" loading="lazy" decoding="async">
+                                <div class="image-tooltip">图片来源：实践团拍摄于万同老店</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-badge">创作实践</div>
+                        <h3>创作实践 · 作品完成</h3>
+                        <p>在传承人的指导下，学员独立完成一幅木版年画作品。从画稿设计到套色印刷<sup class="ref-cite">[1]</sup>，完整经历创作全过程，每人完成2-3幅作品。创作实践强调"以做促学"，学员在画稿构思中融入当代审美与个人表达，使传统技艺与青年创意相互激荡，探索朱仙镇木版年画在当代语境下的创造性转化与创新性发展路径，为非遗的活态传承注入新的生命力。</p>
+                        <div class="step-meta">
+                            <span><i class="fas fa-paint-brush"></i> 原创作品30+件</span>
+                            <span><i class="fas fa-star"></i> 优秀作品10件</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="study-step-card reverse fade-in-section fade-zoom">
+                    <div class="step-number">
+                        <span>06</span>
+                        <div class="step-img">
+                            <div class="image-container">
+                                <img src="images/实践经历成果.JPG" alt="成果展示 · 分享交流" loading="lazy" decoding="async">
+                                <div class="image-tooltip">图片来源：实践团拍摄于万同老店</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step-info">
+                        <div class="step-badge">成果展示</div>
+                        <h3>成果展示 · 分享交流</h3>
+                        <p>举办研学成果展览，展出学员创作作品，邀请传承人现场点评。学员分享研学体会，颁发结业证书，活动圆满落幕。成果展示同步借助影像记录与数字媒介进行传播，构建从线下体验到线上分享的"文化转译"闭环<sup class="ref-cite">[3]</sup>，使研学实践的成果超越一时一地之限，让更多青年群体得以接触并理解朱仙镇木版年画的文化价值，进一步拓展非遗活态传承的社会影响边界<sup class="ref-cite">[4]</sup>。</p>
+                        <div class="step-meta">
+                            <span><i class="fas fa-award"></i> 颁发结业证书</span>
+                            <span><i class="fas fa-share-alt"></i> 成果分享会</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="study-cta fade-in-section">
+                <h3>加入我们，共同传承非遗文化</h3>
+                <p>每一位参与者都是木版年画文化的传承者和传播者</p>
+                <a href="booking.html" class="btn-primary">
+                    <i class="fas fa-calendar-check"></i> 立即预约体验
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <section class="references-section fade-in-section">
+        <div class="ref-title"><i class="fas fa-book-bookmark"></i> 参考文献与出处</div>
+        <p class="ref-subtitle">本页内容主要参考以下权威学术资源与官方资料，引用以正文上标 [n] 标注</p>
+        <ol class="ref-list">
+            <li>中国非物质文化遗产网. 朱仙镇木版年画[EB/OL]. 中国非物质文化遗产保护中心. <a href="https://www.ihchina.cn/project_details/13906.html" target="_blank" rel="noopener">https://www.ihchina.cn/project_details/13906.html</a></li>
+            <li>张奎. 朱仙镇木版年画创新发展路径探析[J]. 郑州轻工业学院学报(社会科学版), 2016, 17(6): 92-99.</li>
+            <li>徐进波, 朱怡洁. 非物质文化遗产文化转译模型构建与数字化传播——以朱仙镇木版年画为例[J]. 河南社会科学, 2023, 31(12): 114-120.</li>
+            <li>简圣宇, 李萍. 从传统到数字:朱仙镇木版年画活态传承的多维创新路径[J]. 沿海企业与科技, 2026(2): 96-102.</li>
+        </ol>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3 class="font-calligraphy">开封木版年画</h3>
+                    <p class="footer-desc">千年匠心，一画千金。传承中华优秀传统文化，让非遗艺术焕发新生。</p>
+                    <div class="social-links">
+                        <a href="#" title="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="视频号"><i class="fas fa-video"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="introduction.html">简介</a></li>
+                        <li><a href="works.html">年画展示</a></li>
+                        <li><a href="artists.html">传承人</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>更多探索</h4>
+                    <ul>
+                        <li><a href="derivatives.html">衍生产品</a></li>
+                        <li><a href="study-tour.html">实践经历</a></li>
+                        <li><a href="cultural.html">文创展示</a></li>
+                        <li><a href="booking.html">线上预约</a></li>
+                        <li><a href="simulation.html">模拟体验</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-school"></i> 大数据与人工智能学院</li>
+                        <li><i class="fas fa-phone"></i> xxxxxxxxxxx</li>
+                        <li><i class="fas fa-envelope"></i> xxxxxxxxx@136.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 数承文脉践行团 | 开封木版年画非遗传承项目</p>
+                <p class="copyright-sub">本网站致力于传播开封木版年画文化，保护和传承非物质文化遗产</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="image-viewer.js?v=3"></script>
+    <script src="script.js"></script>
+    <script>
+    (function(){
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                } else {
+                    entry.target.classList.remove('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+    })();
+
+    /* ============ 实践经历展示视频：默认不播放，点击放大播放（与首页一致） ============ */
+    (function () {
+        var wrap = document.getElementById('studyTourVideoWrap');
+        var srcVideo = wrap ? wrap.querySelector('video') : null;
+        if (!wrap || !srcVideo) return;
+
+        // 构建 lightbox（懒创建一次）
+        var lb = document.createElement('div');
+        lb.className = 'video-lightbox';
+        lb.setAttribute('role', 'dialog');
+        lb.setAttribute('aria-label', '实践经历视频');
+        lb.innerHTML =
+            '<div class="video-lightbox-inner">' +
+            '  <button type="button" class="video-lightbox-close" aria-label="关闭"><i class="fas fa-times"></i></button>' +
+            '  <video playsinline loop controls preload="auto">' +
+            '    <source src="' + srcVideo.getAttribute('src') + '" type="video/mp4">' +
+            '  </video>' +
+            '</div>';
+        document.body.appendChild(lb);
+
+        var lbVideo = lb.querySelector('video');
+        var lbClose = lb.querySelector('.video-lightbox-close');
+        var lastFocus = null;
+
+        function openLightbox() {
+            if (!lb || !lbVideo) return;
+            lastFocus = document.activeElement;
+            lb.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            setTimeout(function () {
+                try {
+                    var p = lbVideo.play();
+                    if (p && typeof p.catch === 'function') p.catch(function () {});
+                } catch (e) { /* 防御性 */ }
+            }, 50);
+            if (lbClose) lbClose.focus();
+        }
+
+        function closeLightbox() {
+            if (!lb || !lbVideo) return;
+            lb.classList.remove('open');
+            document.body.style.overflow = '';
+            try { lbVideo.pause(); } catch (e) {}
+            if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+        }
+
+        wrap.addEventListener('click', function (e) {
+            openLightbox();
+        });
+
+        if (lbClose) {
+            lbClose.addEventListener('click', function (e) {
+                e.stopPropagation();
+                closeLightbox();
+            });
+        }
+
+        lb.addEventListener('click', function (e) {
+            if (e.target === lb) closeLightbox();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+        });
+
+        window.addEventListener('beforeunload', function () {
+            try { lbVideo.pause(); } catch (e) {}
+        });
+    })();
+    </script>
+</body>
+</html>
